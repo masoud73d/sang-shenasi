@@ -1682,10 +1682,14 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
        4. DETAIL MODAL (LIGHT ANGLE SLIDER, 3D LATTICE WIREFRAME & BACK BTN)
        ===================================================================== */
     let latticeRafId = null;
+    const SPECIMEN_HISTORY_KEY = '__sangShenasiSpecimen';
+    let activeSpecimenHistoryId = null;
 
-    function openSpecimenModal(id) {
+    function openSpecimenModal(id, fromHistory = false) {
       const item = SPECIMENS.find((s) => s.id === id);
       if (!item) return;
+      const modal = document.getElementById('specimenModal');
+      const wasAlreadyOpen = !!(modal && modal.classList.contains('open'));
 
       const catObj = CATEGORY_META.find((c) => c.id === item.category) || CATEGORY_META[0];
       const catBadge = document.getElementById('detailCatBadge');
@@ -1776,12 +1780,19 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
         </div>
       `;
 
-      const modal = document.getElementById('specimenModal');
       if (modal) {
         modal.classList.add('open');
-        try {
-          history.pushState({ openSpecimen: id }, '', `#specimen-${id}`);
-        } catch (_e) {}
+        if (!fromHistory && !wasAlreadyOpen) {
+          try {
+            const previousState = history.state && typeof history.state === 'object' ? history.state : {};
+            history.pushState({ ...previousState, [SPECIMEN_HISTORY_KEY]: id }, '', `#specimen-${id}`);
+            activeSpecimenHistoryId = id;
+          } catch (_e) {
+            activeSpecimenHistoryId = null;
+          }
+        } else if (fromHistory) {
+          activeSpecimenHistoryId = id;
+        }
       }
 
       const heroCvs = document.getElementById('modalSpecimenCanvas');
@@ -1817,24 +1828,47 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
 
     function closeSpecimenModal(fromPopState = false) {
       const modal = document.getElementById('specimenModal');
-      if (modal) modal.classList.remove('open');
+      if (!modal || !modal.classList.contains('open')) return;
+
+      if (!fromPopState && history.state && history.state[SPECIMEN_HISTORY_KEY]) {
+        // Let the browser/WebView pop the detail entry. The popstate handler
+        // closes the dialog only after confirming we returned to the base page.
+        try {
+          history.back();
+          return;
+        } catch (_e) {}
+      }
+
+      modal.classList.remove('open');
+      activeSpecimenHistoryId = null;
       if (latticeRafId) {
         cancelAnimationFrame(latticeRafId);
         latticeRafId = null;
       }
-      if (!fromPopState && window.location.hash && window.location.hash.startsWith('#specimen-')) {
-        try {
-          history.back();
-        } catch (_e) {}
-      }
     }
 
-    window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', (event) => {
       const modal = document.getElementById('specimenModal');
-      if (modal && modal.classList.contains('open')) {
+      if (!modal) return;
+      const state = event.state;
+      const historySpecimenId = state && typeof state === 'object' ? state[SPECIMEN_HISTORY_KEY] : null;
+
+      if (historySpecimenId) {
+        // Browser Forward restores the detail entry; reopen that exact sample.
+        openSpecimenModal(historySpecimenId, true);
+        return;
+      }
+
+      if (modal.classList.contains('open')) {
         closeSpecimenModal(true);
       }
     });
+
+    // A stale detail hash must not make the first Back press reopen/close a
+    // dialog that is not actually visible after a page reload.
+    if (window.location.hash.startsWith('#specimen-')) {
+      try { history.replaceState(history.state || {}, '', window.location.pathname + window.location.search); } catch (_e) {}
+    }
 
     function runLatticeViewer(canvas, family) {
       if (!canvas) return;
