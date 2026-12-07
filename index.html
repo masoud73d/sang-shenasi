@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" class="dark">
 <head>
@@ -586,7 +585,48 @@
     }
 
     .hidden { display: none !important; }
-  </style>
+  
+/* Premium gallery refresh */
+.page-wrap{max-width:1460px;padding-top:18px}
+.header-box{position:relative;overflow:hidden;border-radius:26px;padding:20px;background:linear-gradient(125deg,rgba(8,47,73,.94),rgba(30,27,75,.9) 52%,rgba(76,29,149,.82));border:1px solid rgba(125,211,252,.38);box-shadow:0 22px 60px rgba(2,6,23,.42),inset 0 1px rgba(255,255,255,.16)}
+.brand-icon{width:58px;height:58px;border-radius:19px;box-shadow:0 8px 26px rgba(14,165,233,.28)}
+.main-title{font-size:clamp(1.12rem,4vw,1.65rem);line-height:1.55}
+.sub-title{font-size:.82rem;line-height:1.9;color:#dbeafe}
+.badge-count{font-size:.82rem;padding:9px 15px;background:rgba(16,185,129,.2);color:#a7f3d0;border-color:rgba(110,231,183,.55)}
+.tabs-bar{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px;background:linear-gradient(110deg,rgba(8,47,73,.72),rgba(49,46,129,.55))}
+.tab-btn{min-height:48px;font-size:.86rem}
+.tab-btn.active{background:linear-gradient(110deg,rgba(14,165,233,.28),rgba(168,85,247,.28));box-shadow:inset 0 0 0 1px rgba(125,211,252,.16)}
+.filter-box{border-radius:24px;background:linear-gradient(145deg,var(--bg-surface),rgba(30,41,59,.55));border-color:rgba(125,211,252,.2)}
+.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+@media(min-width:650px){.cards-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+@media(min-width:1000px){.cards-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}}
+@media(min-width:1360px){.cards-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.specimen-card{position:relative;min-height:310px;padding:11px;border-radius:21px;background:linear-gradient(155deg,rgba(30,41,59,.96),rgba(15,23,42,.9) 55%,rgba(30,27,75,.8));border:1px solid rgba(148,163,184,.22);box-shadow:0 12px 30px rgba(2,6,23,.24),inset 0 1px rgba(255,255,255,.08);transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.specimen-card:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.55),transparent)}
+.specimen-card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.62);box-shadow:0 18px 38px rgba(2,6,23,.38),0 0 24px rgba(14,165,233,.1)}
+.card-head-row{align-items:center;margin-bottom:4px}
+.cat-chip{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid currentColor;font-size:.65rem;font-weight:800}
+.formula-chip{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 7px;border-radius:8px;background:rgba(2,6,23,.36);border:1px solid rgba(148,163,184,.16);font-size:.62rem;color:#cbd5e1}
+.canvas-stage{height:154px;width:100%;margin:2px auto 8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse at 50% 68%,rgba(56,189,248,.17),transparent 65%),linear-gradient(145deg,rgba(15,23,42,.45),rgba(30,41,59,.2));border:1px solid rgba(148,163,184,.12)}
+.canvas-stage:after{content:"";position:absolute;inset:8px;border-radius:13px;border:1px solid rgba(255,255,255,.035);pointer-events:none}
+.specimen-canvas{width:148px;height:148px;max-width:100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4))}
+.card-title-row{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:3px 1px 5px}
+.card-name-fa{font-size:.94rem;font-weight:900;line-height:1.55;color:#f8fafc;margin:0}
+.card-name-en{font-size:.65rem;color:#93c5fd;direction:ltr;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-desc{font-size:.68rem;line-height:1.65;color:#cbd5e1;margin:4px 1px;min-height:2.5em}
+.card-crystal-line{font-size:.63rem;line-height:1.55;color:#a5b4fc;margin:4px 1px 7px;min-height:2.5em}
+.metrics-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:8px;padding:7px 3px;border-radius:12px;background:rgba(2,6,23,.34);border:1px solid rgba(148,163,184,.13);text-align:center}
+.metrics-bar .m-label{font-size:.58rem;color:#94a3b8}
+.metrics-bar .m-val{font-size:.72rem;display:block;white-space:nowrap}
+html:not(.dark) .specimen-card{background:linear-gradient(150deg,#fff,#edf5ff 65%,#f3e8ff);border-color:rgba(59,130,246,.2)}
+html:not(.dark) .card-name-fa{color:#0f172a}
+html:not(.dark) .card-name-en{color:#0369a1}
+html:not(.dark) .card-desc{color:#334155}
+html:not(.dark) .card-crystal-line{color:#5b21b6}
+html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
+@media(max-width:370px){.cards-grid{gap:8px}.specimen-card{padding:8px;min-height:294px}.canvas-stage{height:128px}.specimen-canvas{width:124px;height:124px}.card-name-fa{font-size:.84rem}.card-desc{font-size:.63rem}}
+
+</style>
 </head>
 <body>
   <div class="ambient-orbs" aria-hidden="true">
@@ -612,7 +652,7 @@
         </div>
         <div>
           <h1 class="main-title">دانشنامه جامع سنگ‌ها، کانی‌ها، گوهرسنگ‌ها و فلزات</h1>
-          <p class="sub-title">۹۶ نمونه علمی با طراحی رئال، ساختار بلوری سه‌بعدی و آزمایشگاه سختی موس و چگالی</p>
+          <p class="sub-title">۱۴۴ نمونه زمین‌شناسی با تصاویر سه‌بعدی شبیه‌سازی‌شده و مشخصات تشخیصی و آزمایشگاه سختی موس و چگالی</p>
         </div>
       </div>
 
@@ -1938,4 +1978,3 @@
   </script>
 </body>
 </html>
-```
