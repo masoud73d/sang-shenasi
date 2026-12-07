@@ -401,8 +401,12 @@
       .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
 
-    .specimen-card {
-      border-radius: 22px;
+    .pagination-controls { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; margin:18px 0 8px; padding:12px; border:1px solid var(--border-glass); border-radius:18px; background:var(--bg-surface); }
+    .pagination-controls button { min-width:88px; padding:9px 14px; border:1px solid var(--border-glass); border-radius:12px; background:var(--bg-pill); color:var(--text-main); font:inherit; font-size:0.82rem; font-weight:800; cursor:pointer; }
+    .pagination-controls button:disabled { opacity:0.38; cursor:not-allowed; }
+    .pagination-info { min-width:116px; color:var(--text-sub); font-size:0.8rem; font-weight:800; text-align:center; }
+
+    .specimen-card {      border-radius: 22px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -728,6 +732,7 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
       </div>
 
       <div id="specimenCardsGrid" class="cards-grid"></div>
+      <div id="paginationControls" class="pagination-controls" aria-label="صفحه‌بندی فهرست سنگ‌ها"></div>
     </section>
 
     <!-- TAB 2: MOHS HARDNESS & DENSITY LAB -->
@@ -1552,6 +1557,29 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
        3. CATALOG FILTERING, SORTING & SYNCHRONOUS CARD POPULATION
        ===================================================================== */
     let activeCategory = 'all';
+    const CATALOG_PAGE_SIZE = 20;
+    let catalogCurrentPage = 1;
+    let lastCatalogFilterKey = null;
+
+    function changeCatalogPage(nextPage) {
+      catalogCurrentPage = Math.max(1, Number(nextPage) || 1);
+      renderCatalogGrid();
+      const grid = document.getElementById('specimenCardsGrid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCatalogPagination(totalItems, totalPages) {
+      const wrap = document.getElementById('paginationControls');
+      if (!wrap) return;
+      if (totalItems <= CATALOG_PAGE_SIZE) { wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
+      wrap.style.display = 'flex';
+      const pageLabel = catalogCurrentPage.toLocaleString('fa-IR');
+      const totalLabel = totalPages.toLocaleString('fa-IR');
+      wrap.innerHTML =
+        '<button type="button" ' + (catalogCurrentPage <= 1 ? 'disabled' : '') + ' onclick="changeCatalogPage(' + (catalogCurrentPage - 1) + ')">صفحه قبل</button>' +
+        '<span class="pagination-info">صفحه ' + pageLabel + ' از ' + totalLabel + '</span>' +
+        '<button type="button" ' + (catalogCurrentPage >= totalPages ? 'disabled' : '') + ' onclick="changeCatalogPage(' + (catalogCurrentPage + 1) + ')">صفحه بعد</button>';
+    }
 
     function selectCategory(catId) {
       activeCategory = catId || 'all';
@@ -1596,6 +1624,8 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
       const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
       const crystalFam = document.getElementById('crystalFilter')?.value || 'all';
       const sortMode = document.getElementById('sortFilter')?.value || 'default';
+      const filterKey = [activeCategory, crystalFam, query, sortMode].join('|');
+      if (filterKey !== lastCatalogFilterKey) { catalogCurrentPage = 1; lastCatalogFilterKey = filterKey; }
 
       let filtered = SPECIMENS.filter((item) => {
         const matchCat = activeCategory === 'all' || item.category === activeCategory;
@@ -1619,9 +1649,15 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
 
       const isFiltered = activeCategory !== 'all' || crystalFam !== 'all' || query !== '' || sortMode !== 'default';
       if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
-      if (countText) countText.textContent = `نمایش ${filtered.length} از ${SPECIMENS.length} نمونه`;
+      if (countText) countText.textContent = `${filtered.length.toLocaleString('fa-IR')} نتیجه از ${SPECIMENS.length.toLocaleString('fa-IR')} نمونه`;
 
-      grid.innerHTML = filtered.map((item) => {
+      const totalPages = Math.max(1, Math.ceil(filtered.length / CATALOG_PAGE_SIZE));
+      catalogCurrentPage = Math.min(catalogCurrentPage, totalPages);
+      const startIndex = (catalogCurrentPage - 1) * CATALOG_PAGE_SIZE;
+      const pageItems = filtered.slice(startIndex, startIndex + CATALOG_PAGE_SIZE);
+      renderCatalogPagination(filtered.length, totalPages);
+
+      grid.innerHTML = pageItems.map((item) => {
         const catObj = CATEGORY_META.find((c) => c.id === item.category) || CATEGORY_META[0];
         const shortLuster = item.luster.split(' ')[0];
         return `
@@ -1663,8 +1699,8 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
       }).join('');
 
       let okCount = 0;
-      for (let i = 0; i < filtered.length; i++) {
-        const sp = filtered[i];
+      for (let i = 0; i < pageItems.length; i++) {
+        const sp = pageItems[i];
         const cvs = document.getElementById(`spec-cvs-${sp.id}`);
         if (cvs) {
           ensureCanvasSize(cvs, 144, 144);
@@ -1674,7 +1710,7 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
       }
 
       if (badge) {
-        badge.textContent = `${okCount} / ${SPECIMENS.length} نمونه`;
+        badge.textContent = `${okCount.toLocaleString('fa-IR')} مورد در این صفحه`;
       }
     }
 
