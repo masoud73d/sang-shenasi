@@ -652,7 +652,7 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
         </div>
         <div>
           <h1 class="main-title">دانشنامه جامع سنگ‌ها، کانی‌ها، گوهرسنگ‌ها و فلزات</h1>
-          <p class="sub-title">۱۴۴ نمونه زمین‌شناسی با تصاویر سه‌بعدی شبیه‌سازی‌شده و مشخصات تشخیصی و آزمایشگاه سختی موس و چگالی</p>
+          <p class="sub-title">مجموعه‌ای گسترده از سنگ‌ها، کانی‌ها و گوهرسنگ‌ها با تصاویر سه‌بعدی و مشخصات تشخیصی و آزمایشگاه سختی موس و چگالی</p>
         </div>
       </div>
 
@@ -932,7 +932,7 @@ html:not(.dark) .metrics-bar{background:rgba(226,232,240,.7)}
     const EXPANSION_DEFAULTS = {"igneous":["سنگ آذرین؛ بافت و ترکیب کانی‌ها تابع شرایط سردشدن ماگماست.","شیشه‌ای تا مات","سفید تا خاکستری","شکست نامنظم یا رخ کانی‌های سازنده"],"sedimentary":["سنگ رسوبی؛ دانه‌ها، لایه‌ها یا بقایای زیستی در آن قابل بررسی‌اند.","مات تا خاکی","سفید تا خاکستری","شکست نامنظم یا لایه‌ای"],"metamorphic":["سنگ دگرگونی؛ کانی‌ها و ساختار آن بر اثر فشار، دما یا سیالات تغییر کرده‌اند.","شیشه‌ای تا مات","سفید تا خاکستری","رخ یا شکست وابسته به تورق و کانی‌ها"],"minerals":["کانی با ترکیب شیمیایی و ساختار بلوری مشخص؛ شکل بلور تابع سیستم بلوری آن است.","شیشه‌ای تا فلزی","سفید","رخ و شکست تابع ساختار بلوری"],"gemstones":["گوهرسنگ؛ شفافیت، رنگ، سختی و پدیده‌های نوری در تشخیص آن مؤثرند.","شیشه‌ای تا الماسی","سفید","شکست و رخ تابع ساختار بلوری"],"metals":["کانی فلزی یا کانسنگ؛ جلای فلزی، چگالی و رگه اثر در شناسایی کمک می‌کنند.","فلزی","خاکستری","شکست نامنظم"]};
     const EXPANDED = EXPANSION_ROWS.map((r,i) => {
       const [id,nameFa,nameEn,formula,mohs,density,color,tips,formation,uses,archetype,primary,secondary,accent,highlight] = r;
-      const category = EXPANSION_CATEGORIES[Math.floor(i/8)];
+      const category = i < 8 ? "igneous" : i < 13 ? "sedimentary" : i < 22 ? "metamorphic" : i < 33 ? "minerals" : i < 42 ? "gemstones" : "metals";
       const d = EXPANSION_DEFAULTS[category];
       return {id,nameFa,nameEn,category,crystalFamily:formula,crystalSystem:d[0],formula,mohs,mohsText:String(mohs),density,luster:d[1],lusterCode:category==="metals"?"metallic":"vitreous",colorFa:color,colorGroup:"mixed",streak:d[2],cleavageFracture:d[3],formationEnv:formation,uses,fieldTips:tips,visual:{archetype,primary,secondary,accent,highlight}};
     });
