@@ -1,0 +1,1935 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دانشنامه جامع سنگ‌ها، کانی‌ها، گوهرسنگ‌ها و فلزات</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & COLORED GLASSMORPHISM THEME (DARK DEFAULT + LIGHT)
+       ===================================================================== */
+    :root {
+      --bg-base: #060a14;
+      --bg-surface: rgba(15, 23, 42, 0.72);
+      --bg-card: rgba(17, 27, 50, 0.76);
+      --bg-input: rgba(8, 13, 26, 0.82);
+      --bg-pill: rgba(255, 255, 255, 0.07);
+      --border-glass: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.52);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --shadow-glass: 0 18px 40px -12px rgba(0, 0, 0, 0.68), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      --accent-emerald: #34d399;
+      --accent-sapphire: #38bdf8;
+      --accent-amber: #fbbf24;
+      --accent-amethyst: #c084fc;
+      --accent-rose: #fb7185;
+    }
+
+    html:not(.dark) {
+      --bg-base: #eef5ff;
+      --bg-surface: rgba(255, 255, 255, 0.82);
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-input: rgba(248, 250, 252, 0.94);
+      --bg-pill: rgba(15, 23, 42, 0.05);
+      --border-glass: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(2, 132, 199, 0.48);
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --shadow-glass: 0 14px 32px -12px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      --accent-emerald: #059669;
+      --accent-sapphire: #0284c7;
+      --accent-amber: #d97706;
+      --accent-amethyst: #9333ea;
+      --accent-rose: #e11d48;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Vazirmatn', 'IRANSans', 'Tahoma', system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Layered Colored Ambient Glass Orbs (Emerald, Sapphire, Amber, Amethyst) */
+    .ambient-orbs {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.36;
+      animation: floatOrb 20s ease-in-out infinite alternate;
+    }
+
+    html:not(.dark) .orb {
+      opacity: 0.28;
+    }
+
+    .orb-emerald {
+      width: 390px; height: 390px;
+      top: -80px; right: -70px;
+      background: radial-gradient(circle, #10b981, transparent 70%);
+    }
+
+    .orb-sapphire {
+      width: 410px; height: 410px;
+      top: 18%; left: -100px;
+      background: radial-gradient(circle, #0ea5e9, transparent 70%);
+      animation-delay: -5s;
+    }
+
+    .orb-amber {
+      width: 360px; height: 360px;
+      bottom: 6%; right: 14%;
+      background: radial-gradient(circle, #f59e0b, transparent 70%);
+      animation-delay: -11s;
+    }
+
+    .orb-amethyst {
+      width: 380px; height: 380px;
+      top: 56%; left: 18%;
+      background: radial-gradient(circle, #a855f7, transparent 70%);
+      animation-delay: -15s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(22px, -24px) scale(1.06); }
+      100% { transform: translate(-18px, 16px) scale(0.96); }
+    }
+
+    /* Layout Container */
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 12px 12px 76px;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .page-wrap { padding: 20px 24px 88px; }
+    }
+
+    .glass-panel {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-card);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    /* Header */
+    .header-box {
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 250px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9, #a855f7);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: #070d1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: clamp(1rem, 3.5vw, 1.28rem);
+      font-weight: 900;
+      background: linear-gradient(270deg, #34d399, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    html:not(.dark) .main-title {
+      background: linear-gradient(270deg, #047857, #0369a1, #7e22ce);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub-title {
+      margin: 2px 0 0;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--accent-emerald);
+    }
+
+    .btn {
+      max-width: 100%;
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-card);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .btn:hover { border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #7e22ce);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      border-radius: 20px;
+      padding: 8px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .tab-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(192, 132, 252, 0.22));
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    /* Filter Toolbar */
+    .filter-box {
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1060px) {
+      .filter-grid { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
+    }
+
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text-main);
+      background: var(--bg-input);
+      border: 1px solid var(--border-glass);
+      outline: none;
+    }
+
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .pill-btn {
+      max-width: 100%;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-pill);
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn.active {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .filter-footer {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-glass);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Specimen Grid & Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 920px) {
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1220px) {
+      .cards-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .specimen-card {
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .card-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Mohs & Density Lab Styles */
+    .section-card {
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .section-card { padding: 18px; }
+    }
+
+    .m-label {
+      display: block;
+      font-size: 0.63rem;
+      color: var(--text-muted);
+    }
+
+    .m-val {
+      font-weight: 800;
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .detail-spec-item {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-glass);
+      font-size: 0.78rem;
+    }
+
+    .mohs-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 640px) {
+      .mohs-tools-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    .mohs-scale-bar {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+      margin: 12px 0;
+    }
+
+    .scale-step {
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-input);
+      cursor: pointer;
+    }
+
+    .scale-step.active {
+      border-color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.22);
+      color: var(--accent-amber);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 980px;
+      border-radius: 24px;
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .modal-top {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-scroll {
+      padding: 16px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .detail-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .detail-top-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+    }
+
+    .detail-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .detail-spec-item {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-glass);
+      font-size: 0.78rem;
+    }
+
+    .detail-bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .detail-bottom-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-emerald"></div>
+    <div class="orb orb-sapphire"></div>
+    <div class="orb orb-amber"></div>
+    <div class="orb orb-amethyst"></div>
+  </div>
+
+  <div class="page-wrap" id="appRoot">
+    <!-- Top Header -->
+    <header class="glass-panel header-box">
+      <div class="brand-row">
+        <div class="brand-icon">
+          <div class="brand-icon-inner">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.1">
+              <polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/>
+              <line x1="2" y1="9" x2="22" y2="9"/>
+              <polyline points="12 21 8 9 6 3"/>
+              <polyline points="12 21 16 9 18 3"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h1 class="main-title">دانشنامه جامع سنگ‌ها، کانی‌ها، گوهرسنگ‌ها و فلزات</h1>
+          <p class="sub-title">۹۶ نمونه علمی با طراحی رئال، ساختار بلوری سه‌بعدی و آزمایشگاه سختی موس و چگالی</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="loadedBadge" class="badge-count">۰ / ۹۶ نمونه</span>
+        <button type="button" class="btn" id="themeBtn" onclick="toggleColorMode()">
+          <span id="themeSymbol">☀️</span>
+          <span>تم روشن / تیره</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs (Catalog & Mohs Lab Only) -->
+    <nav class="glass-panel tabs-bar" aria-label="بخش‌های اصلی دانشنامه">
+      <button type="button" class="tab-btn active" id="btnTabCatalog" onclick="setActiveTab('catalog')">
+        <span>💎</span>
+        <span>دانشنامه و گالری (۹۶ نمونه)</span>
+      </button>
+      <button type="button" class="tab-btn" id="btnTabMohs" onclick="setActiveTab('mohs')">
+        <span>⚖️</span>
+        <span>مقیاس سختی موس و چگالی</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: CATALOG -->
+    <section id="tabPanelCatalog">
+      <div class="glass-panel filter-box">
+        <div class="filter-grid">
+          <input
+            type="text"
+            id="searchInput"
+            class="input-ctrl"
+            placeholder="جستجو بر اساس نام فارسی، علمی/انگلیسی، فرمول، رنگ، جلا یا کاربرد..."
+            oninput="renderCatalogGrid()"
+          />
+
+          <select id="categoryFilter" class="select-ctrl" onchange="selectCategory(this.value)">
+            <option value="all">همه دسته‌ها (۹۶ نمونه)</option>
+            <option value="igneous">سنگ‌های آذرین (۱۲ نمونه)</option>
+            <option value="sedimentary">سنگ‌های رسوبی (۱۲ نمونه)</option>
+            <option value="metamorphic">سنگ‌های دگرگونی (۱۰ نمونه)</option>
+            <option value="minerals">کانی‌ها و ساختار بلوری (۲۵ نمونه)</option>
+            <option value="gemstones">گوهرسنگ‌های قیمتی و نیمه‌قیمتی (۲۵ نمونه)</option>
+            <option value="metals">فلزات بومی و کانسارها (۱۲ نمونه)</option>
+          </select>
+
+          <select id="crystalFilter" class="select-ctrl" onchange="renderCatalogGrid()">
+            <option value="all">همه سیستم‌های بلوری و بافت‌ها</option>
+            <option value="cubic">مکعبی (Isometric / Cubic)</option>
+            <option value="hex">شش‌گوش / تری‌گونال (Hexagonal / Trigonal)</option>
+            <option value="mono">تک‌شیب و سه‌شیب (Monoclinic / Triclinic)</option>
+            <option value="ortho">راست‌لوزی و چهارگوش (Orthorhombic / Tetragonal)</option>
+            <option value="rock">بافت سنگی / بی‌شکل / آلی</option>
+          </select>
+
+          <select id="sortFilter" class="select-ctrl" onchange="renderCatalogGrid()">
+            <option value="default">مرتب‌سازی: پیش‌فرض دانشنامه</option>
+            <option value="mohs-desc">سخت‌ترین به نرم‌ترین (موس)</option>
+            <option value="mohs-asc">نرم‌ترین به سخت‌ترین (موس)</option>
+            <option value="density-desc">چگال‌ترین به سبک‌ترین (g/cm³)</option>
+            <option value="density-asc">سبک‌ترین به چگال‌ترین (g/cm³)</option>
+          </select>
+        </div>
+
+        <div id="categoryPillsContainer" class="pills-wrap"></div>
+
+        <div class="filter-footer">
+          <span id="visibleCountText">نمایش ۹۶ از ۹۶ نمونه</span>
+          <button type="button" id="resetFiltersBtn" class="hidden" onclick="resetCatalogFilters()" style="background:none;border:none;color:var(--accent-sapphire);font-family:inherit;font-weight:800;cursor:pointer;">
+            پاک‌سازی فیلترها ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="specimenCardsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- TAB 2: MOHS HARDNESS & DENSITY LAB -->
+    <section id="tabPanelMohs" class="hidden">
+      <div class="glass-panel section-card">
+        <h2 style="margin:0 0 6px;font-size:1.05rem;font-weight:900;color:var(--accent-amber);">مقیاس سختی موس (Mohs) و مرجع چگالی</h2>
+        <p style="margin:0 0 12px;font-size:0.8rem;color:var(--text-sub);">درجه سختی را انتخاب کنید تا ابزارهای خراش استاندارد و نمونه‌های هم‌سختی به همراه چگالی آن‌ها نمایش داده شوند.</p>
+
+        <div class="glass-card" style="border-radius:16px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-weight:800;font-size:0.86rem;">درجه سختی انتخاب‌شده:</span>
+            <span id="mohsValueDisplay" style="font-size:1.4rem;font-weight:900;color:var(--accent-amber);">7</span>
+          </div>
+          <input type="range" id="mohsRangeInput" min="1" max="10" step="0.5" value="7" oninput="renderMohsReference(this.value)" />
+          <div id="mohsStepsBar" class="mohs-scale-bar"></div>
+        </div>
+
+        <div id="mohsScratchTools" class="mohs-tools-grid"></div>
+
+        <h3 style="margin:14px 0 8px;font-size:0.9rem;font-weight:800;">نمونه‌های هم‌سختی و چگالی آن‌ها:</h3>
+        <div id="mohsMatchedList" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SPECIMEN DETAIL MODAL -->
+  <div id="specimenModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailTitleHeading">
+    <div class="glass-panel modal-dialog">
+      <div class="modal-top">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="detailCatBadge" class="cat-chip"></span>
+          <span id="detailFormulaBadge" class="formula-chip" style="max-width:none;"></span>
+        </div>
+        <button type="button" class="close-btn" onclick="closeSpecimenModal()" aria-label="بستن">✕</button>
+      </div>
+      <div id="detailBodyContainer" class="modal-scroll"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. GEOLOGICAL CATALOG DATA (96 SPECIMENS ACROSS 6 CATEGORIES)
+       ===================================================================== */
+    const CATEGORY_META = [
+      { id: 'all', label: 'همه دسته‌ها', color: '#38bdf8' },
+      { id: 'igneous', label: 'سنگ‌های آذرین', color: '#fb923c' },
+      { id: 'sedimentary', label: 'سنگ‌های رسوبی', color: '#fbbf24' },
+      { id: 'metamorphic', label: 'سنگ‌های دگرگونی', color: '#c084fc' },
+      { id: 'minerals', label: 'کانی‌ها و ساختار بلوری', color: '#38bdf8' },
+      { id: 'gemstones', label: 'گوهرسنگ‌های قیمتی و نیمه‌قیمتی', color: '#f472b6' },
+      { id: 'metals', label: 'فلزات بومی و کانسارها', color: '#34d399' }
+    ];
+
+    // [id, nameFa, nameEn, cat, crystalFamily, crystalSystem, formula, mohsNum, mohsStr,
+    //  density, lusterFa, lusterCode, colorFa, colorGroup, streak, cleavageFracture,
+    //  formationEnv, uses, fieldTips, archetype, pHex, sHex, aHex, hHex]
+    const CATALOG_TUPLES = [
+      // --- 1. IGNEOUS ROCKS (12) ---
+      ['granite', 'گرانیت', 'Granite', 'igneous', 'rock', 'دانه‌ای درشت‌بلور (کوارتز + فلدسپات + میکا)', 'SiO₂ + KAlSi₃O₈ + Biotite', 6.5, '6 - 7', 2.70, 'شیشه‌ای تا مرواریدی در دانه‌ها', 'vitreous', 'سفید، صورتی یا خاکستری خال‌دار با نقاط تیره', 'white', 'سفید', 'شکست نامنظم و زبر', 'تبلور آهسته ماگمای اسیدی در اعماق پوسته قاره‌ای', 'سنگ نما، سنگ پله، سنگ فرش، کانتر آشپزخانه و سازه‌های حجاری‌شده مقاوم.', 'دانه‌های درشت و متمایز کوارتز، فلدسپات و پولک‌های سیاه بیوتیت با چشم دیده می‌شوند و با اسید نمی‌جوشند.', 'speckled', '#e2d6d0', '#9c8b84', '#1e293b', '#ffffff'],
+      ['basalt', 'بازالت', 'Basalt', 'igneous', 'rock', 'ریزبلور تا شیشه‌ای (آفانیتیک مافیک)', 'CaAl₂Si₂O₈ + Pyroxene', 6.0, '5.5 - 6.5', 2.95, 'مات تا نیمه‌شیشه‌ای', 'earthy', 'سیاه تا خاکستری بسیار تیره', 'black', 'خاکستری تیره', 'شکست صدفی؛ گاهی ستون‌های شش‌ضلعی', 'سرد شدن سریع گدازه‌های بازالتی در سطح زمین یا کف اقیانوس‌ها', 'تولید الیاف بازالتی، پشم سنگ عایق، آسفالت و بالاست راه‌آهن.', 'سنگی متراکم، تیره و نسبتاً سنگین با دانه‌های بسیار ریز که بدون ذره‌بین یا میکروسکوپ دیده نمی‌شوند.', 'fine_dark', '#27303f', '#111827', '#050811', '#94a3b8'],
+      ['obsidian', 'ابسیدین', 'Obsidian', 'igneous', 'rock', 'بی‌شکل / شیشه آتشفشانی (آمورف)', 'SiO₂ (~70-75%) + Fe₃O₄', 5.5, '5 - 5.5', 2.40, 'شیشه‌ای بسیار براق', 'vitreous', 'سیاه براق شیشه‌ای (گاهی با درخشش نقره‌ای یا طلایی)', 'black', 'سفید', 'شکست صدفی بسیار تیز و برنده', 'انجماد فوق‌سریع گدازه غنی از سیلیس بدون تشکیل بلور', 'جواهرسازی، نگین، ابزارهای برش ظریف و کلکسیون.', 'کاملاً شبیه شیشه سیاه است و لبه‌های شکسته‌اش با انحنای صدفی تیز و براق است.', 'glassy', '#1e293b', '#090d16', '#38bdf8', '#f8fafc'],
+      ['rhyolite', 'ریولیت', 'Rhyolite', 'igneous', 'rock', 'ریزبلور تا جریانی (فلسیک آتشفشانی)', 'SiO₂ + KAlSi₃O₈', 6.2, '6 - 6.5', 2.50, 'مات تا شیشه‌ای', 'earthy', 'کرم، صورتی کمرنگ، خاکستری روشن با خطوط جریان', 'white', 'سفید', 'شکست صدفی تا نامنظم', 'فوران گدازه‌های ویسکوز اسیدی در سطح زمین', 'سنگ‌های تزئینی، پرکننده‌های معدنی و سنگدانه.', 'هم‌ارزش آتشفشانی گرانیت است؛ رنگ روشن‌تر و وزن سبک‌تری دارد و اغلب خطوط جریان گدازه در آن دیده می‌شود.', 'banded', '#e6cfc7', '#c2a39b', '#8d6e63', '#ffffff'],
+      ['andesite', 'آندزیت', 'Andesite', 'igneous', 'rock', 'پورفیری با زمینه ریزدانه (حدواسط)', 'Plagioclase + Hornblende/Pyroxene', 6.0, '6', 2.65, 'مات تا نیمه‌شیشه‌ای', 'earthy', 'خاکستری متوسط با بلورهای روشن مستطیلی', 'black', 'خاکستری', 'شکست نامنظم', 'آتشفشان‌های حاشیه صفحات همگرا و کمان‌های آتشفشانی', 'مصالح ساختمانی، سنگ فرش، شن و ماسه شکسته و راه‌سازی.', 'زمینه خاکستری متراکم دارد که بلورهای کوچک سفید یا خاکستری پلاژیوکلاز در آن پراکنده هستند.', 'porphyry', '#788292', '#475569', '#0f172a', '#f8fafc'],
+      ['gabbro', 'گابرو', 'Gabbro', 'igneous', 'rock', 'دانه‌ای درشت‌بلور (پلاژیوکلاز کلسیک + پیروکسن)', 'CaAl₂Si₂O₈ + Pyroxene + Olivine', 6.2, '6 - 6.5', 3.00, 'شیشه‌ای تا نیمه‌فلزی', 'vitreous', 'سبز بسیار تیره، خاکستری تیره تا سیاه', 'black', 'خاکستری مایل به سبز', 'رخ منشوری در پیروکسن؛ شکست نامنظم', 'تبلور آرام ماگمای مافیک در اعماق پوسته', 'سنگ نمای تیره، سنگ قبر، جدول خیابان و سنگدانه مقاوم.', 'بسیار سنگین و تیره است اما بر خلاف بازالت، بلورهای درشت آن به وضوح با چشم دیده می‌شوند.', 'speckled', '#334155', '#14532d', '#090d16', '#cbd5e1'],
+      ['pumice', 'سنگ‌پا (پومیس)', 'Pumice', 'igneous', 'rock', 'بی‌شکل / حفره‌دار اسفنجی آتشفشانی', 'SiO₂ + Al₂O₃ (آتشفشانی متخلخل)', 6.0, '5.5 - 6', 0.75, 'ابریشمی تا مات', 'earthy', 'سفید، کرم روشن یا خاکستری نقره‌ای', 'white', 'سفید', 'شکننده و پرمنفذ', 'خروج سریع گازها از گدازه اسیدی/حدواسط در حال سرد شدن', 'سنگ‌پا، بتن سبک عایق، بستر کشت گیاهان و ساینده ملایم.', 'به دلیل حفره‌های فراوان گاز بسیار سبک است و بسیاری از قطعات آن روی آب شناور می‌مانند.', 'vesicular', '#e7e5e4', '#a8a29e', '#57534e', '#ffffff'],
+      ['peridotite', 'پریدوتیت', 'Peridotite', 'igneous', 'rock', 'دانه‌ای درشت‌بلور فرامافیک (اولیوین غالب)', '(Mg,Fe)₂SiO₄ + Pyroxene', 6.5, '6.5 - 7', 3.30, 'شیشه‌ای تا چرب', 'vitreous', 'سبز زیتونی تیره تا سبز روشن', 'green', 'سبز بسیار کمرنگ', 'شکست نامنظم', 'ترکیب اصلی گوشته بالایی زمین و توده‌های فرامافیک', 'منبع کروم، نیکل، آجر نسوز و گوهر زبرجد.', 'چگالی بالا و رنگ سبز زیتونی مشخص ناشی از کانی فراوان اولیوین دارد.', 'speckled', '#65a30d', '#365314', '#1a2e05', '#ecfccb'],
+      ['pegmatite', 'پگماتیت', 'Pegmatite', 'igneous', 'rock', 'بسیار درشت‌بلور (بلورهای بزرگتر از ۲.۵ سانتی‌متر)', 'Quartz + Feldspar + Mica + Rare Elements', 6.5, '6 - 7', 2.65, 'شیشه‌ای و مرواریدی درخشان', 'vitreous', 'سفید، صورتی، نقره‌ای با بلورهای درشت', 'white', 'سفید', 'رخ کامل در فلدسپات و میکا', 'مرحله پایانی تبلور ماگمای غنی از آب و عناصر فرار', 'استخراج فلدسپات، میکا، لیتیوم، بریلیم و کانی‌های گوهرساز.', 'بلورهای بسیار درشت و براق آن در نگاه اول با گرانیت معمولی متفاوت است.', 'porphyry', '#f3e8ff', '#fbcfe8', '#64748b', '#ffffff'],
+      ['syenite', 'سینیت', 'Syenite', 'igneous', 'rock', 'دانه‌ای درشت‌بلور قلیایی (فقیر از کوارتز)', 'KAlSi₃O₈ + Hornblende', 6.0, '6', 2.75, 'شیشه‌ای تا مرواریدی', 'vitreous', 'صورتی، خاکستری روشن یا نارنجی ملایم', 'red', 'سفید', 'رخ منشوری در فلدسپات', 'توده‌های نفوذی آذرین قلیایی', 'سنگ نما، سنگ فرش و صنایع سرامیک و شیشه.', 'بسیار شبیه گرانیت است ولی فاقد بلورهای کوارتز شفاف و فلدسپات آن غالب است.', 'speckled', '#e5b8b0', '#9ca3af', '#4b5563', '#fff1f2'],
+      ['diorite', 'دیوریت', 'Diorite', 'igneous', 'rock', 'دانه‌ای متوسط تا درشت (حدواسط درونی)', 'NaCa(Al,Si)₄O₈ + Hornblende', 6.2, '6 - 6.5', 2.85, 'شیشه‌ای در بلورهای پلاژیوکلاز و آمفیبول', 'vitreous', 'طرح فلفل‌نمکی (ترکیب متعادل سفید و سیاه)', 'black', 'خاکستری روشن', 'شکست نامنظم', 'تبلور درونی ماگمای حدواسط در کمربندهای کوه‌زایی', 'سنگ فرش پررفت‌وآمد، مجسمه‌سازی و مصالح مقاوم راه‌سازی.', 'ظاهر فلفل‌نمکی منظم با بلورهای سفید پلاژیوکلاز و دانه‌های تیره هورنبلند دارد.', 'speckled', '#cbd5e1', '#64748b', '#0f172a', '#ffffff'],
+      ['porphyry', 'پرفیری', 'Porphyry', 'igneous', 'rock', 'بافت پورفیری (فنوكریست‌های درشت در زمینه ریزدانه)', 'Phenocrysts + Fine Groundmass', 6.2, '6 - 6.5', 2.68, 'شیشه‌ای در بلورها و مات در زمینه', 'vitreous', 'قرمز مایل به ارغوانی یا خاکستری با بلورهای سفید/صورتی', 'red', 'سفید تا صورتی روشن', 'شکست نامنظم', 'سرد شدن دومرحله‌ای ماگما در عمق و سپس نزدیک سطح', 'سنگ‌های زینتی، ستون‌ها، موزاییک و کلکسیون.', 'بلورهای کاملاً مشخص و درشت‌تر در زمینه یکنواخت و ریزدانه به چشم می‌خورند.', 'porphyry', '#be123c', '#881337', '#4c0519', '#ffe4e6'],
+
+      // --- 2. SEDIMENTARY ROCKS (12) ---
+      ['sandstone', 'ماسه‌سنگ', 'Sandstone', 'sedimentary', 'rock', 'دانه‌ای آواری (دانه‌های ماسه کوارتزی سیمان‌شده)', 'SiO₂ (Quartz Grains + Cement)', 6.5, '6 - 7', 2.35, 'مات و زبر (شبیه کاغذ سنباده)', 'earthy', 'زرد، قهوه‌ای، قرمز آجری، کرم یا خاکستری', 'yellow', 'سفید تا کرم', 'شکست بین دانه‌ای', 'محیط‌های رودخانه‌ای، ساحلی، بیابانی و فلات قاره', 'سنگ نما، معماری، مجسمه‌سازی و سنگ مخزن آب و نفت.', 'سطح زبر و دانه‌دانه دارد؛ دانه‌های ماسه زیر نور می‌درخشند و شیشه را خط می‌اندازند.', 'sandstone', '#d97706', '#92400e', '#78350f', '#fef3c7'],
+      ['limestone', 'سنگ آهک', 'Limestone', 'sedimentary', 'rock', 'ریزدانه تا فسیل‌دار کربناته (کلسیتی)', 'CaCO₃', 3.0, '3 - 4', 2.60, 'مات تا خاکی', 'earthy', 'سفید، کرم، نخودی یا خاکستری روشن', 'white', 'سفید', 'شکست نامنظم و لایه‌ای', 'دریاهای کم‌عمق گرم، صخره‌های مرجانی و نهشته‌های کربناته', 'تولید سیمان، آهک صنعتی، فولادسازی و مصالح ساختمانی.', 'با قطره سرکه یا اسید رقیق به شدت کف می‌کند و اغلب بقایای فسیلی دارد.', 'sedimentary', '#e7e0c9', '#cbd5e1', '#94a3b8', '#ffffff'],
+      ['shale', 'شیل', 'Shale', 'sedimentary', 'rock', 'ورقه‌ای بسیار ریزدانه رسی (فسیل‌دار)', 'Al₂Si₂O₅(OH)₄ + Clay + SiO₂', 2.5, '2 - 3', 2.45, 'مات و خاکی', 'earthy', 'خاکستری تیره، سیاه، سبز یا قرمز', 'black', 'خاکستری روشن', 'تورق لایه‌ای نازک و شکننده', 'ته‌نشینی آرام ذرات رسی و لای در حوضه‌های کم‌انرژی', 'تولید آجر، سرامیک، سیمان و سنگ منشأ نفت و گاز.', 'به راحتی به ورقه‌های نازک می‌شکند و پس از مرطوب شدن بوی خاک می‌دهد.', 'banded', '#475569', '#334155', '#1e293b', '#cbd5e1'],
+      ['conglomerate', 'کنگلومرا', 'Conglomerate', 'sedimentary', 'rock', 'قشرهای گردشده در زمینه ریزدانه (آواری)', 'Rounded Pebbles + Cement', 5.5, '3 - 7', 2.55, 'مات تا نیمه‌شیشه‌ای', 'earthy', 'چندرنگ با قلوه‌سنگ‌های گرد و صیقلی', 'yellow', 'سفید تا خاکستری', 'شکست از میان سیمان اتصال‌دهنده', 'بستر رودخانه‌های پرانرژی و دامنه‌های آبرفتی', 'سنگدانه ساختمانی، تزئینات و مطالعه مسیر رودخانه‌های قدیمی.', 'حاوی قطعات سنگی گرد و صیقلی است که در اثر حمل با آب فرسوده شده‌اند.', 'conglomerate', '#c29b70', '#8c6239', '#475569', '#fef3c7'],
+      ['sedimentary_breccia', 'برش رسوبی', 'Sedimentary Breccia', 'sedimentary', 'rock', 'قطعات تیز و زاویه‌دار در سیمان (آواری)', 'Angular Fragments + Cement', 5.5, '3 - 7', 2.60, 'مات', 'earthy', 'چندرنگ با قطعات تیز و گوشه‌دار', 'red', 'سفید تا خاکستری', 'شکست نامنظم', 'دامنه‌های ریزشی، پادگانه‌های گسلی و مخروط‌افکنه‌ها', 'سنگ‌های تزئینی و مطالعه محیط‌های رسوبی و گسلی.', 'تفاوت اصلی آن با کنگلومرا، تیز و زاویه‌دار بودن لبه‌های قطعات درون سنگ است.', 'breccia', '#b95c4b', '#7c2d12', '#334155', '#fecaca'],
+      ['mudstone', 'گل‌سنگ', 'Mudstone', 'sedimentary', 'rock', 'ریزدانه بدون تورق منظم (رسی/سیلتی)', 'Clay Minerals + Silt', 2.8, '2.5 - 3', 2.50, 'مات و خاکی', 'earthy', 'خاکستری، قهوه‌ای، قرمز یا زرد مایل به خاکستری', 'black', 'سفید تا خاکستری', 'شکست بلوکی یا صدفی خاکی', 'محیط‌های آرام دریاچه‌ای، لاگونی و دلتایی', 'تولید آجر، سفال و مصالح رسی.', 'شبیه شیل است ولی به جای ورقه‌ورقه شدن منظم، به صورت قطعات توده‌ای می‌شکند.', 'sedimentary', '#6b7280', '#4b5563', '#374151', '#e5e7eb'],
+      ['gypsum_rock', 'گچ‌سنگ', 'Gypsum Rock (Gyprock)', 'sedimentary', 'rock', 'دانه‌ای ریز تا بلوری تبخیری', 'CaSO₄·2H₂O', 2.0, '2', 2.32, 'مات تا ابریشمی و مرواریدی', 'waxy', 'سفید، خاکستری روشن یا کرم', 'white', 'سفید', 'شکست خاکی یا رخ ورقه‌ای', 'تبخیر آب در حوضه‌های خشک و دریاچه‌های شور', 'تولید گچ ساختمان، سیمان، گچ پزشکی و کشاورزی.', 'نرم است و با ناخن به راحتی خراشیده می‌شود؛ با اسید کف نمی‌کند.', 'sedimentary', '#f1f5f9', '#cbd5e1', '#94a3b8', '#ffffff'],
+      ['rock_salt', 'نمک‌سنگ', 'Rock Salt (Halite)', 'sedimentary', 'rock', 'مکعبی و توده‌ای دانه‌ای تبخیری', 'NaCl', 2.5, '2 - 2.5', 2.16, 'شیشه‌ای تا چرب', 'vitreous', 'سفید، بی‌رنگ، نارنجی یا صورتی', 'white', 'سفید', 'رخ مکعبی کامل در سه جهت', 'نهشته‌های تبخیری و گنبدهای نمکی', 'صنایع شیمیایی، خوراکی، یخ‌زدایی و چراغ‌های نمکی.', 'طعم شور مشخص دارد، در آب حل می‌شود و به شکل مکعب می‌شکند.', 'cubic', '#ffe4e6', '#fecdd3', '#cbd5e1', '#ffffff'],
+      ['dolostone', 'دولومیت (سنگ دولومیتی)', 'Dolostone', 'sedimentary', 'rock', 'ریزدانه تا بلوری ریز کربناته منیزیم‌دار', 'CaMg(CO₃)₂', 3.8, '3.5 - 4', 2.85, 'مات تا مرواریدی کمرنگ', 'earthy', 'خاکستری روشن، کرم یا صورتی کمرنگ', 'white', 'سفید', 'شکست نیمه‌صدفی تا ناهموار', 'دگرگونی دیاژنتیکی سنگ آهک توسط محلول‌های منیزیم‌دار', 'صنایع نسوز، تولید منیزیم، شیشه و سرامیک.', 'مانند سنگ آهک است اما واکنش آن با اسید سرد بسیار کندتر است مگر پودر شود.', 'sedimentary', '#d6d3d1', '#a8a29e', '#78716c', '#ffffff'],
+      ['chert', 'چرت', 'Chert', 'sedimentary', 'rock', 'نهان‌بلور میکروسکوپی سیلیسی', 'SiO₂', 7.0, '7', 2.60, 'مومی تا شیشه‌ای', 'waxy', 'خاکستری تیره، سیاه، قهوه‌ای یا زرد', 'black', 'سفید', 'شکست صدفی بسیار تیز', 'انباشت اسکلت‌های سیلیسی یا جانشینی سیلیس در رسوبات', 'آتش‌زنه با برخورد فولاد، ساینده‌ها و سنگ‌های کلکسیونی.', 'بسیار سخت است، روی شیشه خط عمیق می‌اندازد و شکست صدفی صاف و تیزی دارد.', 'glassy', '#4b5563', '#1f2937', '#111827', '#e2e8f0'],
+      ['coal_rock', 'زغال‌سنگ', 'Coal', 'sedimentary', 'rock', 'آمورف تا لایه‌ای آلی گیاهی', 'C + Hydrocarbons', 2.2, '1.5 - 2.5', 1.35, 'مات تا چرب و براق', 'earthy', 'سیاه یا قهوه‌ای تیره', 'black', 'سیاه یا قهوه‌ای تیره', 'شکست لایه‌ای یا مکعبی شکننده', 'باتلاق‌های پرگیاه دفن‌شده زیر فشار و حرارت تدریجی', 'تولید برق حرارتی، سوخت و مواد شیمیایی.', 'وزن سبک، رنگ سیاه و منشأ آلی دارد و روی کاغذ اثر تیره به جای می‌گذارد.', 'banded', '#27272a', '#18181b', '#09090b', '#a1a1aa'],
+      ['travertine', 'تراورتن', 'Travertine', 'sedimentary', 'rock', 'لایه‌ای متخلخل و مواج چشمه‌های آب گرم', 'CaCO₃', 3.5, '3 - 4', 2.50, 'مات تا مومی و صیقلی', 'waxy', 'کرم، عسلی، سفید، گردویی با رگه‌های مواج', 'yellow', 'سفید', 'حفره‌های کشیده موازی لایه‌ها', 'رسوب کربنات کلسیم از آب‌های زیرزمینی و چشمه‌های آب گرم', 'سنگ نمای محبوب ساختمان به دلیل چسبندگی عالی به ملات.', 'دارای رگه‌های مواج و حفره‌های طبیعی کشیده است و با اسید رقیق می‌جوشد.', 'banded', '#deb887', '#b08256', '#78350f', '#fffbeb'],
+
+      // --- 3. METAMORPHIC ROCKS (10) ---
+      ['marble', 'مرمر', 'Marble', 'metamorphic', 'rock', 'دانه‌ای موزاییکی هم‌دانه (غیربرگ‌دار)', 'CaCO₃', 3.5, '3 - 4', 2.71, 'شیشه‌ای تا مومی و مرواریدی', 'waxy', 'سفید، خاکستری، صورتی یا سبز با رگه‌های ابری', 'white', 'سفید', 'شکست دانه‌ای بلوری', 'تبلور مجدد سنگ آهک یا دولومیت تحت حرارت و فشار', 'مجسمه‌سازی، کف‌پوش‌های لوکس، ستون‌ها و سنگ تزئینی.', 'برخلاف کوارتزیت، با چاقو خط می‌افتد و با اسید رقیق کف می‌کند.', 'veined', '#f1f5f9', '#cbd5e1', '#94a3b8', '#ffffff'],
+      ['schist', 'شیست', 'Schist', 'metamorphic', 'rock', 'ورقه‌ای درشت‌بلور برگ‌دار (فولیاته)', 'Mica + Quartz + Garnet', 4.0, '3.5 - 5', 2.85, 'مرواریدی تا فلزی درخشان', 'waxy', 'نقره‌ای درخشان، طلایی یا سبز با پولک‌های میکا', 'white', 'سفید تا خاکستری', 'تورق موج‌دار درخشان', 'دگرگونی منطقه‌ای با دما و فشار متوسط تا بالا', 'سنگ‌های تزئینی، کلکسیون و منبع گارنت و گرافیت.', 'پولک‌های درخشان میکا در سطح موج‌دار آن به وضوح برق می‌زنند.', 'foliated', '#cbd5e1', '#78716c', '#334155', '#fef9c3'],
+      ['gneiss', 'گنیس', 'Gneiss', 'metamorphic', 'rock', 'نواربندی متناوب کانی‌های روشن و تیره', 'KAlSi₃O₈ + SiO₂ + Biotite', 6.5, '6 - 7', 2.80, 'شیشه‌ای تا مرواریدی', 'vitreous', 'نوارهای موج‌دار متناوب سفید/صورتی و سیاه', 'black', 'سفید', 'نواربندی دگرگونی', 'دگرگونی منطقه‌ای شدید در اعماق پوسته', 'سنگ ساختمانی مقاوم، جدول و مصالح راه‌سازی.', 'نوارهای مواج سیاه و روشن آن که در اثر حرارت و فشار شدید ایجاد شده‌اند، کلید تشخیص آن است.', 'banded', '#cbd5e1', '#64748b', '#1e293b', '#ffffff'],
+      ['quartzite', 'کوارتزیت', 'Quartzite', 'metamorphic', 'rock', 'دانه‌ای درهم‌جوش هم‌دانه (غیربرگ‌دار)', 'SiO₂', 7.0, '7', 2.65, 'شیشه‌ای بلوری درخشان', 'vitreous', 'سفید، خاکستری، صورتی یا سرخ کمرنگ', 'white', 'سفید', 'شکست صدفی (دانه‌های کوارتز می‌شکنند)', 'دگرگونی ماسه‌سنگ کوارتزی تحت حرارت و فشار', 'سنگ نما، سنگ فرش مقاوم، سیلیس خالص و ساینده.', 'ظاهراً شبیه مرمر است اما بسیار سخت‌تر است، شیشه را خط می‌اندازد و با اسید واکنش نمی‌دهد.', 'crystalline', '#e2e8f0', '#bae6fd', '#64748b', '#ffffff'],
+      ['slate', 'تخته‌سنگ', 'Slate', 'metamorphic', 'rock', 'ورقه‌ای بسیار ریزدانه برگ‌دار', 'Mica + Quartz + Chlorite', 3.5, '3 - 4', 2.75, 'مات تا ابریشمی', 'earthy', 'خاکستری تیره، آبی-خاکستری یا سبز تیره', 'black', 'خاکستری روشن', 'ورقه‌شدن بسیار صاف و موازی', 'دگرگونی کم‌درجه رسوبات رسی و شیل', 'بام‌پوش، کف‌پوش ضدلغزش، میز بیلیارد و تخته‌های نوشتن.', 'به ورقه‌های صاف و نازک جدا می‌شود و هنگام ضربه صدای شفاف و زنگ‌دار می‌دهد.', 'foliated', '#475569', '#334155', '#0f172a', '#cbd5e1'],
+      ['phyllite', 'فیلیت', 'Phyllite', 'metamorphic', 'rock', 'ورقه‌ای ریزبلور با درخشش ابریشمی', 'Sericite Mica + Quartz', 3.0, '3', 2.75, 'ابریشمی تا مرواریدی', 'waxy', 'خاکستری نقره‌ای با سطح چروکیده', 'white', 'سفید', 'تورق موج‌دار ظریف', 'دگرگونی منطقه‌ای بین اسلیت و شیست', 'سنگ‌های نما و پرکننده‌های معدنی.', 'بین اسلیت و شیست قرار می‌گیرد؛ سطحی کمی موج‌دار و ابریشمی با جلای نقره‌ای دارد.', 'foliated', '#94a3b8', '#475569', '#1e293b', '#ffffff'],
+      ['amphibolite', 'آمفیبولیت', 'Amphibolite', 'metamorphic', 'rock', 'دانه‌ای خطی/برگ‌دار (هورنبلند + پلاژیوکلاز)', 'Hornblende + Plagioclase', 5.8, '5.5 - 6', 3.05, 'شیشه‌ای در بلورهای تیره', 'vitreous', 'سیاه تا سبز بسیار تیره', 'black', 'خاکستری مایل به سبز', 'شکست نامنظم', 'دگرگونی سنگ‌های آذرین مافیک در فشار/دمای متوسط تا بالا', 'مصالح راه‌سازی سنگین و سنگ‌های تزئینی تیره.', 'سنگین و تیره است و بلورهای کشیده سیاه/سبز تیره آن در یک راستا جهت‌گیری دارند.', 'speckled', '#334155', '#14532d', '#090d16', '#cbd5e1'],
+      ['migmatite', 'میگماتیت', 'Migmatite', 'metamorphic', 'rock', 'نواربندی بسیار پیچ‌خورده (آمیخته دگرگونی/آذرین)', 'Gneissic Host + Granite Veins', 6.5, '6 - 7', 2.75, 'شیشه‌ای تا مرواریدی', 'vitreous', 'رگه‌های روشن پیچ‌خورده در زمینه تیره', 'red', 'سفید', 'نواربندی درهم‌پیچیده', 'ذوب بخشی سنگ‌های دگرگونی در دماهای بسیار بالا', 'سنگ نمای تزئینی و مطالعه ذوب بخشی پوسته.', 'نوارهای گرانیتی روشن بسیار چین‌خورده و پیچ‌خورده در زمینه تیره دارد.', 'banded', '#fbcfe8', '#64748b', '#1e293b', '#ffffff'],
+      ['serpentinite', 'سرپانتینیت', 'Serpentinite', 'metamorphic', 'rock', 'توده‌ای و رشته‌ای ریزدانه هیدراته', '(Mg,Fe)₃Si₂O₅(OH)₄', 3.5, '3 - 4', 2.60, 'چرب تا مومی', 'waxy', 'سبز زیتونی تا سبز تیره با نقش‌های مرمری', 'green', 'سفید مایل به سبز', 'شکست صدفی یا رشته‌ای', 'دگرگونی هیدروترمال سنگ‌های فرامافیک و پوسته اقیانوسی', 'سنگ نمای سبز و مصنوعات تزئینی صیقلی.', 'سطحی صاف با حس مومی/صابونی و نقش‌های سبز مرمری شبیه پوست مار دارد.', 'veined', '#22c55e', '#15803d', '#052e16', '#dcfce7'],
+      ['eclogite', 'اکلوژیت', 'Eclogite', 'metamorphic', 'rock', 'دانه‌ای درشت فشار بسیار بالا (گارنت + امفاسیت)', 'Pyrope Garnet + Omphacite', 6.8, '6.5 - 7', 3.45, 'شیشه‌ای', 'vitreous', 'دانه‌های قرمز گارنت در زمینه سبز روشن', 'red', 'سفید', 'شکست نامنظم', 'فشارهای بسیار بالا در عمق پوسته یا فرورانش گوشته‌ای', 'مطالعات زمین‌ساختی و کلکسیون‌های معدنی.', 'چگالی بسیار بالا دارد و بلورهای قرمز گارنت در زمینه سبز امفاسیت جلوه خاصی دارند.', 'eclogite', '#22c55e', '#dc2626', '#14532d', '#fee2e2'],
+
+      // --- 4. MINERALS & CRYSTAL SYSTEMS (25) ---
+      ['quartz', 'کوارتز', 'Quartz', 'minerals', 'hex', 'شش‌گوش / تری‌گونال (Hexagonal / Trigonal)', 'SiO₂', 7.0, '7', 2.65, 'شیشه‌ای', 'vitreous', 'بی‌رنگ، سفید، دودی، صورتی یا بنفش', 'white', 'سفید', 'فاقد رخ؛ شکست صدفی', 'رگه‌های هیدروترمال، پگماتیت‌ها، سنگ‌های آذرین و رسوبی', 'الکترونیک، نوسان‌ساز ساعت، اپتیک، شیشه و جواهرسازی.', 'بلورهای منشوری شش‌وجهی با انتهای هرمی دارد و روی شیشه خط می‌اندازد.', 'prism_hex', '#e0f2fe', '#7dd3fc', '#0284c7', '#ffffff'],
+      ['orthoclase', 'فلدسپات ارتوکلاز', 'Orthoclase Feldspar', 'minerals', 'mono', 'تک‌شیب (Monoclinic)', 'KAlSi₃O₈', 6.0, '6', 2.56, 'شیشه‌ای تا مرواریدی', 'vitreous', 'صورتی گوشتی، سفید یا کرم', 'red', 'سفید', 'رخ کامل در دو جهت (حدود ۹۰ درجه)', 'گرانیت‌ها، سینیت‌ها و پگماتیت‌ها', 'تولید چینی، سرامیک، لعاب و شیشه.', 'دو سطح رخ صاف با زاویه تقریباً ۹۰ درجه دارد و روی شیشه خط می‌اندازد.', 'crystal_block', '#fda4af', '#f43f5e', '#9f1239', '#fff1f2'],
+      ['biotite', 'میکا بیوتیت', 'Biotite Mica', 'minerals', 'mono', 'تک‌شیب (Monoclinic - ورقه‌ای)', 'K(Mg,Fe)₃(AlSi₃O₁₀)(OH)₂', 2.7, '2.5 - 3', 3.05, 'مرواریدی تا نیمه‌فلزی', 'waxy', 'سیاه براق یا قهوه‌ای بسیار تیره', 'black', 'سفید مایل به خاکستری', 'رخ قاعده‌ای بسیار کامل', 'گرانیت‌ها، دیوریت‌ها، گنیس‌ها و شیست‌ها', 'زمین‌شناسی، تاریخ‌گذاری ایزوتوپی و عایق‌ها.', 'ورقه‌های تیره و براق آن به راحتی لایه‌لایه می‌شوند.', 'foliated', '#3f3f46', '#18181b', '#09090b', '#d4d4d8'],
+      ['muscovite', 'میکا مسکویت', 'Muscovite Mica', 'minerals', 'mono', 'تک‌شیب (Monoclinic - ورقه‌ای)', 'KAl₂(AlSi₃O₁₀)(OH)₂', 2.3, '2 - 2.5', 2.82, 'مرواریدی تا شیشه‌ای درخشان', 'waxy', 'بی‌رنگ شفاف تا نقره‌ای روشن', 'white', 'سفید', 'رخ قاعده‌ای بسیار کامل (ورقه‌های نازک)', 'پگماتیت‌ها و سنگ‌های دگرگونی غنی از آلومینیوم', 'عایق برق و حرارت، پنجره کوره‌ها و رنگ‌های صدفی.', 'به راحتی به ورقه‌های بسیار نازک و انعطاف‌پذیر جدا می‌شود.', 'foliated', '#f8fafc', '#cbd5e1', '#64748b', '#ffffff'],
+      ['calcite', 'کلسیت', 'Calcite', 'minerals', 'hex', 'شش‌گوش / تری‌گونال (رمبوئدری)', 'CaCO₃', 3.0, '3', 2.71, 'شیشه‌ای تا مرواریدی', 'vitreous', 'بی‌رنگ، سفید، عسلی یا زرد روشن', 'white', 'سفید', 'رخ لوزی‌وجهی کامل در سه جهت', 'رگه‌های هیدروترمال، غارها و سنگ‌های کربناته', 'اپتیک، سیمان، داروسازی و صنایع شیمیایی.', 'با اسید رقیق به سرعت کف می‌کند و بلورهای شفاف آن شکست مضاعف تصویر دارند.', 'crystal_block', '#fef9c3', '#fde68a', '#d97706', '#ffffff'],
+      ['olivine', 'الیوین', 'Olivine', 'minerals', 'ortho', 'راست‌لوزی (Orthorhombic)', '(Mg,Fe)₂SiO₄', 6.8, '6.5 - 7', 3.32, 'شیشه‌ای تا چرب', 'vitreous', 'سبز زیتونی روشن تا سبز مایل به زرد', 'green', 'سفید تا سبز بسیار کمرنگ', 'شکست صدفی؛ رخ ناقص', 'سنگ‌های آذرین مافیک و فرامافیک (بازالت، گابرو، پریدوتیت)', 'آجرهای نسوز، ریخته‌گری و گوهر زبرجد.', 'رنگ سبز زیتونی شیشه‌ای دارد و در سنگ‌های بازالتی به صورت دانه‌های سبز دیده می‌شود.', 'speckled', '#84cc16', '#4d7c0f', '#1a2e05', '#f7fee7'],
+      ['pyrite', 'پیریت', 'Pyrite', 'minerals', 'cubic', 'مکعبی (Isometric / Cubic)', 'FeS₂', 6.3, '6 - 6.5', 5.01, 'فلزی بسیار درخشان', 'metallic', 'زرد برنجی متمایل به طلایی روشن', 'yellow', 'سیاه مایل به سبز', 'شکست نامنظم تا صدفی', 'رگه‌های هیدروترمال و محیط‌های احیایی رسوبی/دگرگونی', 'تولید اسید سولفوریک و نمونه‌های کلکسیونی مکعبی.', 'بر خلاف طلا نرم نیست؛ سخت و شکننده است، بلور مکعبی دارد و خاکه آن تیره است.', 'cubic', '#fef08a', '#eab308', '#854d0e', '#ffffff'],
+      ['galena', 'گالن', 'Galena', 'minerals', 'cubic', 'مکعبی (Isometric / Cubic)', 'PbS', 2.5, '2.5', 7.58, 'فلزی بسیار براق', 'metallic', 'خاکستری سربی نقره‌ای', 'black', 'خاکستری سربی', 'رخ مکعبی کامل در سه جهت', 'کانسارهای هیدروترمال سرب و روی', 'مهم‌ترین کانه استخراج سرب و نقره همراه.', 'وزن بسیار سنگین نسبت به اندازه دارد و در سه جهت عمود بر هم به شکل مکعب می‌شکند.', 'cubic', '#e2e8f0', '#64748b', '#1e293b', '#ffffff'],
+      ['hematite', 'هماتیت', 'Hematite', 'minerals', 'hex', 'شش‌گوش / تری‌گونال (Trigonal)', 'Fe₂O₃', 6.0, '5.5 - 6.5', 5.26, 'فلزی تا نیمه‌فلزی یا خاکی', 'metallic', 'خاکستری فولادی براق یا قرمز اخرایی', 'black', 'قرمز گیلاسی (شاخص کلیدی)', 'فاقد رخ؛ شکست نیمه‌صدفی', 'نهشته‌های آهن بانددار، هوازدگی و محیط‌های اکسیدی', 'مهم‌ترین کانه آهن و رنگدانه قرمز.', 'حتی در حالت فلزی نقره‌ای، رد خاکه آن روی چینی قرمز گیلاسی است.', 'metallic_sphere', '#a1a1aa', '#52525b', '#991b1b', '#ffffff'],
+      ['magnetite', 'مگنتیت', 'Magnetite', 'minerals', 'cubic', 'مکعبی (Isometric - هشت‌وجهی)', 'Fe₃O₄', 6.0, '5.5 - 6.5', 5.18, 'فلزی تا نیمه‌فلزی', 'metallic', 'سیاه آهنی', 'black', 'سیاه', 'فاقد رخ؛ بلورهای هشت‌وجهی', 'سنگ‌های آذرین مافیک، اسکارن‌ها و نهشته‌های آهنی', 'استخراج آهن و خاصیت مغناطیسی طبیعی.', 'آهنربا را به شدت جذب می‌کند و رنگ خاکه آن سیاه است.', 'metallic_sphere', '#475569', '#1e293b', '#090d16', '#e2e8f0'],
+      ['fluorite', 'فلوریت', 'Fluorite', 'minerals', 'cubic', 'مکعبی (Isometric / Cubic)', 'CaF₂', 4.0, '4', 3.18, 'شیشه‌ای شفاف تا نیمه‌شفاف', 'vitreous', 'بنفش، سبز، آبی یا زرد', 'red', 'سفید', 'رخ هشت‌وجهی کامل در چهار جهت', 'رگه‌های هیدروترمال دمای پایین تا متوسط', 'متالورژی، تولید هیدروفلوئوریک اسید و لنزهای اپتیکی.', 'بلورهای مکعبی با سختی ۴ دارد و زیر نور فرابنفش می‌درخشد.', 'cubic', '#c084fc', '#22c55e', '#38bdf8', '#ffffff'],
+      ['apatite', 'آپاتیت', 'Apatite', 'minerals', 'hex', 'شش‌گوش (Hexagonal)', 'Ca₅(PO₄)₃(F,Cl,OH)', 5.0, '5', 3.19, 'شیشه‌ای تا چرب', 'vitreous', 'آبی مایل به سبز، سبز، زرد یا بنفش', 'blue', 'سفید', 'رخ ناقص قاعده‌ای', 'سنگ‌های آذرین، پگماتیت‌ها و رسوبات فسفاته', 'تولید کود فسفاته و صنایع شیمیایی.', 'شاخص درجه ۵ در مقیاس موس است و به صورت بلورهای منشوری شش‌گوش یافت می‌شود.', 'prism_hex', '#2dd4bf', '#0284c7', '#0f766e', '#ccfbf1'],
+      ['corundum', 'کوراندوم', 'Corundum', 'minerals', 'hex', 'شش‌گوش / تری‌گونال (Trigonal)', 'Al₂O₃', 9.0, '9', 4.00, 'الماسی تا شیشه‌ای', 'adamantine', 'خاکستری، قهوه‌ای، سرخ (یاقوت) یا آبی (سفایر)', 'red', 'سفید', 'فاقد رخ؛ شکست صدفی', 'سنگ‌های دگرگونی آلومینیومی و پگماتیت‌های فقیر از سیلیس', 'ساینده‌های صنعتی، شیشه ساعت و گوهرهای یاقوت و سفایر.', 'درجه ۹ مقیاس موس را دارد و فقط با الماس خراشیده می‌شود.', 'prism_hex', '#f43f5e', '#3b82f6', '#881337', '#ffffff'],
+      ['topaz', 'توپاز', 'Topaz', 'minerals', 'ortho', 'راست‌لوزی (Orthorhombic)', 'Al₂SiO₄(F,OH)₂', 8.0, '8', 3.53, 'شیشه‌ای بسیار درخشان', 'vitreous', 'بی‌رنگ، آبی آسمانی، زرد یا طلایی', 'blue', 'سفید', 'رخ قاعده‌ای کامل', 'پگماتیت‌های گرانیتی و رگه‌های بخارآلود', 'جواهرسازی و نگین‌های تراش‌خورده.', 'سختی ۸ دارد و از کوارتز سخت‌تر است؛ چگالی آن حدود ۳.۵۳ است.', 'prism_hex', '#7dd3fc', '#0284c7', '#075985', '#ffffff'],
+      ['beryl', 'بریل', 'Beryl', 'minerals', 'hex', 'شش‌گوش (Hexagonal)', 'Be₃Al₂(SiO₃)₆', 7.8, '7.5 - 8', 2.75, 'شیشه‌ای', 'vitreous', 'سبز، آبی، صورتی، زرد یا بی‌رنگ', 'green', 'سفید', 'رخ ناقص قاعده‌ای', 'پگماتیت‌های گرانیتی و شیست‌های دگرگونی', 'منبع بریلیم و گوهرهای زمرد، آکوامارین و مورگانیت.', 'بلورهای منشوری شش‌گوش با سختی ۷.۵ تا ۸ و چگالی حدود ۲.۷۵ تشکیل می‌دهد.', 'prism_hex', '#34d399', '#059669', '#064e3b', '#ecfdf5'],
+      ['garnet', 'گارنت', 'Garnet', 'minerals', 'cubic', 'مکعبی (Isometric - دوازده‌وجهی لوزی)', 'Silicate Group', 7.2, '6.5 - 7.5', 3.95, 'شیشه‌ای تا صمغی', 'vitreous', 'قرمز شرابی، نارنجی، سبز یا ارغوانی', 'red', 'سفید', 'شکست صدفی تا نامنظم', 'سنگ‌های دگرگونی (شیست، گنیس، اکلوژیت) و تماس‌های آذرین', 'جواهرسازی، ساینده و برش جت آب.', 'رنگ قرمز/شرابی عمیق و چگالی نسبتاً بالا دارد.', 'crystal_block', '#fb7185', '#be123c', '#4c0519', '#ffe4e6'],
+      ['gypsum', 'ژیپس', 'Gypsum', 'minerals', 'mono', 'تک‌شیب (Monoclinic)', 'CaSO₄·2H₂O', 2.0, '2', 2.32, 'شیشه‌ای تا مرواریدی و ابریشمی', 'waxy', 'بی‌رنگ شفاف، سفید یا خاکستری روشن', 'white', 'سفید', 'رخ قاعده‌ای بسیار کامل', 'حوضه‌های تبخیری و مناطق اکسیدی سولفیدی', 'تولید گچ، سیمان، تخته گچ و کشاورزی.', 'با ناخن خط می‌افتد (سختی ۲) و بلورهای شفاف آن به راحتی ورقه‌ورقه می‌شوند.', 'prism_hex', '#ffffff', '#e2e8f0', '#94a3b8', '#ffffff'],
+      ['halite', 'هالیت', 'Halite', 'minerals', 'cubic', 'مکعبی (Isometric / Cubic)', 'NaCl', 2.5, '2.5', 2.16, 'شیشه‌ای', 'vitreous', 'بی‌رنگ شفاف، سفید یا صورتی', 'white', 'سفید', 'رخ مکعبی کامل در سه جهت', 'دریاچه‌های شور و نهشته‌های تبخیری', 'صنایع شیمیایی، نمک خوراکی و نمونه‌های مکعبی.', 'بلورهای مکعبی کامل، حلال در آب و دارای طعم شور است.', 'cubic', '#f0f9ff', '#bae6fd', '#64748b', '#ffffff'],
+      ['malachite', 'مالاکیت', 'Malachite', 'minerals', 'mono', 'تک‌شیب (Monoclinic - خوشه‌ای و نواردار)', 'Cu₂CO₃(OH)₂', 3.8, '3.5 - 4', 4.00, 'ابریشمی تا مومی و مات', 'waxy', 'سبز روشن و سبز تیره با نوارهای حلقوی', 'green', 'سبز روشن', 'شکست صدفی یا الیافی', 'منطقه اکسیدی کانسارهای مس', 'کانه فرعی مس، جواهرسازی و اشیاء تزئینی.', 'نواربندی حلقوی سبز تیره و روشن بسیار مشخص دارد و با اسید کف می‌کند.', 'concentric', '#34d399', '#059669', '#064e3b', '#d1fae5'],
+      ['azurite', 'آزوریت', 'Azurite', 'minerals', 'mono', 'تک‌شیب (Monoclinic)', 'Cu₃(CO₃)₂(OH)₂', 3.8, '3.5 - 4', 3.77, 'شیشه‌ای تا مات', 'vitreous', 'آبی لاجوردی سیر تا آبی تیره', 'blue', 'آبی روشن', 'شکست صدفی', 'منطقه اکسیدی کانسارهای مس همراه با مالاکیت', 'رنگدانه آبی، کانه مس و کلکسیون کانی‌ها.', 'رنگ آبی بسیار عمیق دارد و اغلب همراه با مالاکیت سبز دیده می‌شود.', 'crystal_block', '#3b82f6', '#1d4ed8', '#172554', '#dbeafe'],
+      ['sulfur', 'گوگرد', 'Native Sulfur', 'minerals', 'ortho', 'راست‌لوزی (Orthorhombic)', 'S₈', 2.0, '1.5 - 2.5', 2.07, 'چرب تا صمغی و شیشه‌ای', 'waxy', 'زرد لیمویی تا زرد روشن', 'yellow', 'زرد بسیار روشن تا سفید', 'شکست صدفی بسیار شکننده', 'دهانه‌های آتشفشانی و گنبدهای نمکی/تبخیری', 'تولید اسید سولفوریک، کود، لاستیک‌سازی و داروسازی.', 'رنگ زرد لیمویی روشن، وزن سبک و شکنندگی بالا دارد.', 'crystal_block', '#fde047', '#eab308', '#ca8a04', '#fefce8'],
+      ['graphite', 'گرافیت', 'Graphite', 'minerals', 'hex', 'شش‌گوش (Hexagonal - ورقه‌ای)', 'C', 1.5, '1 - 2', 2.23, 'فلزی تا چرب و مات', 'metallic', 'خاکستری تیره تا سیاه', 'black', 'سیاه یا خاکستری تیره', 'رخ قاعده‌ای عالی (ورقه‌های نرم)', 'سنگ‌های دگرگونی غنی از مواد آلی (شیست، مرمر، گنیس)', 'مغز مداد، روان‌کننده خشک، الکترود و باتری.', 'بسیار نرم است، دست و کاغذ را سیاه می‌کند و لمس چرب و لغزنده دارد.', 'foliated', '#52525b', '#27272a', '#09090b', '#e4e4e7'],
+      ['stibnite', 'استیبنیت', 'Stibnite', 'minerals', 'ortho', 'راست‌لوزی (Orthorhombic - تیغه‌ای)', 'Sb₂S₃', 2.0, '2', 4.63, 'فلزی درخشان', 'metallic', 'خاکستری سربی مایل به نقره‌ای', 'black', 'خاکستری سربی', 'رخ طولی کامل در یک جهت', 'رگه‌های هیدروترمال دمای پایین', 'منبع اصلی آنتیموان، آلیاژها و صنایع شیمیایی.', 'بلورهای منشوری یا تیغه‌ای کشیده و براق با چگالی بالا (~۴.۶) دارد.', 'prism_hex', '#cbd5e1', '#64748b', '#1e293b', '#ffffff'],
+      ['cinnabar', 'سینابار', 'Cinnabar', 'minerals', 'hex', 'شش‌گوش / تری‌گونال (Trigonal)', 'HgS', 2.2, '2 - 2.5', 8.10, 'الماسی تا نیمه‌فلزی یا مات', 'adamantine', 'قرمز شنگرفی تا قرمز تیره', 'red', 'قرمز شنگرفی', 'رخ منشوری کامل', 'رگه‌های هیدروترمال جوان و چشمه‌های معدنی', 'استخراج جیوه و رنگدانه‌های قرمز.', 'رنگ قرمز شنگرفی مشخص همراه با وزن مخصوص بسیار بالا (~۸.۱) دارد.', 'crystalline', '#f87171', '#dc2626', '#7f1d1d', '#fee2e2'],
+      ['dolomite_min', 'دولومیت کانی', 'Dolomite Mineral', 'minerals', 'hex', 'شش‌گوش / تری‌گونال (Trigonal)', 'CaMg(CO₃)₂', 3.8, '3.5 - 4', 2.85, 'شیشه‌ای تا مرواریدی', 'vitreous', 'صورتی مرواریدی، سفید یا کرم', 'red', 'سفید', 'رخ لوزی‌وجهی (بلورهای کمی خمیده)', 'رگه‌های هیدروترمال و حفره‌های سنگ‌های کربناته', 'منبع منیزیم، نسوزها و کلکسیون.', 'بلورهای لوزی‌شکل آن اغلب کمی خمیده و مرواریدی هستند.', 'crystal_block', '#fce7f3', '#f9a8d4', '#be185d', '#ffffff'],
+
+      // --- 5. GEMSTONES (25) ---
+      ['diamond', 'الماس', 'Diamond', 'gemstones', 'cubic', 'مکعبی (Isometric - هشت‌وجهی)', 'C', 10.0, '10', 3.52, 'الماسی (بسیار درخشان)', 'adamantine', 'بی‌رنگ شفاف یا با ته‌رنگ ملایم', 'white', 'بی‌رنگ', 'رخ هشت‌وجهی کامل', 'لوله‌های کیمبرلیتی و نهشته‌های آبرفتی اعماق زمین', 'جواهرات فاخر، برش صنعتی، مته حفاری و اپتیک.', 'سخت‌ترین ماده طبیعی (۱۰) با درخشش الماسی و پراکندگی نوری چشمگیر.', 'gem_diamond', '#e0f2fe', '#67e8f9', '#0284c7', '#ffffff'],
+      ['ruby', 'یاقوت سرخ', 'Ruby', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (کوراندوم کروم‌دار)', 'Al₂O₃:Cr', 9.0, '9', 4.00, 'الماسی تا شیشه‌ای', 'adamantine', 'قرمز زنده تا قرمز خون‌کبوتری', 'red', 'سفید', 'فاقد رخ؛ شکست صدفی', 'مرمرهای دگرگونی و بازالت‌های گوهرخیز', 'جواهرات سلطنتی و لیزرهای یاقوتی.', 'سختی ۹ دارد و پس از الماس سخت‌ترین گوهر طبیعی است.', 'gem_faceted', '#fb7185', '#e11d48', '#881337', '#ffe4e6'],
+      ['sapphire', 'یاقوت کبود', 'Sapphire', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (کوراندوم)', 'Al₂O₃:Fe,Ti', 9.0, '9', 4.00, 'الماسی تا شیشه‌ای', 'adamantine', 'آبی سلطنتی، آبی مخملی یا چندرنگ', 'blue', 'سفید', 'فاقد رخ؛ شکست صدفی', 'پگماتیت‌ها، سنگ‌های دگرگونی و رسوبات آبرفتی', 'جواهرات لوکس و شیشه ضدخش ساعت‌های گران‌قیمت.', 'هم‌خانواده یاقوت سرخ با سختی ۹ و رنگ آبی مخملی شاخص.', 'gem_faceted', '#60a5fa', '#2563eb', '#1e3a8a', '#eff6ff'],
+      ['emerald', 'زمرد', 'Emerald', 'gemstones', 'hex', 'شش‌گوش (Hexagonal - بریل سبز)', 'Be₃Al₂(SiO₃)₆:Cr,V', 7.8, '7.5 - 8', 2.72, 'شیشه‌ای درخشان', 'vitreous', 'سبز زمردی تا سبز چمنی عمیق', 'green', 'سفید', 'رخ ناقص قاعده‌ای', 'رگه‌های هیدروترمال در شیست‌های سیاه و پگماتیت‌ها', 'جواهرات قیمتی و کلکسیون.', 'رنگ سبز زمردی خاص با سختی ۷.۵ تا ۸ دارد.', 'gem_emerald', '#6ee7b7', '#10b981', '#064e3b', '#ecfdf5'],
+      ['aquamarine', 'آکوامارین', 'Aquamarine', 'gemstones', 'hex', 'شش‌گوش (Hexagonal - بریل آبی)', 'Be₃Al₂(SiO₃)₆:Fe', 7.8, '7.5 - 8', 2.69, 'شیشه‌ای شفاف', 'vitreous', 'آبی دریایی روشن تا آبی مایل به سبز', 'blue', 'سفید', 'رخ ناقص قاعده‌ای', 'پگماتیت‌های گرانیتی و رسوبات آبرفتی', 'جواهرات لوکس و نگین‌های شفاف.', 'هم‌خانواده زمرد با رنگ آبی شفاف آب دریا و سختی ۷.۵ تا ۸.', 'gem_emerald', '#a5f3fc', '#06b6d4', '#0e7490', '#ecfeff'],
+      ['morganite', 'مورگانیت', 'Morganite', 'gemstones', 'hex', 'شش‌گوش (Hexagonal - بریل صورتی)', 'Be₃Al₂(SiO₃)₆:Mn', 7.8, '7.5 - 8', 2.75, 'شیشه‌ای درخشان', 'vitreous', 'صورتی ملایم، هلویی یا رز ملایم', 'red', 'سفید', 'رخ ناقص قاعده‌ای', 'پگماتیت‌های لیتیوم‌دار', 'جواهرسازی مدرن و نگین‌های ظریف.', 'عضو صورتی خانواده بریل با سختی ۷.۵ تا ۸ و درخشش شیشه‌ای.', 'gem_emerald', '#fbcfe8', '#f472b6', '#be185d', '#fdf2f8'],
+      ['amethyst', 'آمیتیست', 'Amethyst', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (کوارتز بنفش)', 'SiO₂:Fe³⁺', 7.0, '7', 2.65, 'شیشه‌ای شفاف', 'vitreous', 'بنفش یاسی تا بنفش تیره', 'red', 'سفید', 'فاقد رخ؛ شکست صدفی', 'حفره‌ها و ژئودهای سنگ‌های آذرین و رگه‌های کوارتزی', 'انگشتر، آویز و ژئودهای تزئینی.', 'کوارتز بنفش با سختی ۷ که شیشه را به راحتی خط می‌اندازد.', 'gem_faceted', '#d8b4fe', '#9333ea', '#581c87', '#faf5ff'],
+      ['citrine', 'سیترین', 'Citrine', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (کوارتز زرد)', 'SiO₂', 7.0, '7', 2.65, 'شیشه‌ای شفاف', 'vitreous', 'زرد طلایی، عسلی یا نارنجی گرم', 'yellow', 'سفید', 'فاقد رخ؛ شکست صدفی', 'پگماتیت‌ها و رگه‌های هیدروترمال', 'جواهرسازی و نگین‌های زرد درخشان.', 'کوارتز شفاف زرد/طلایی با سختی ۷.', 'gem_faceted', '#fde047', '#eab308', '#a16207', '#fefce8'],
+      ['smoky_quartz', 'اسموکی کوارتز', 'Smoky Quartz', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (کوارتز دودی)', 'SiO₂', 7.0, '7', 2.65, 'شیشه‌ای شفاف تا نیمه‌شفاف', 'vitreous', 'قهوه‌ای دودی تا قهوه‌ای مایل به سیاه', 'yellow', 'سفید', 'فاقد رخ؛ شکست صدفی', 'پگماتیت‌های گرانیتی و حفره‌های آذرین', 'جواهرسازی و کلکسیون بلورهای معدنی.', 'ساختار منشوری کوارتز را دارد با رنگ قهوه‌ای دودی طبیعی.', 'prism_hex', '#92400e', '#451a03', '#1c1917', '#fef3c7'],
+      ['agate', 'عقیق', 'Agate', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (نهان‌بلور بانددار)', 'SiO₂', 6.8, '6.5 - 7', 2.60, 'مومی تا شیشه‌ای', 'waxy', 'نوارهای هم‌مرکز قهوه‌ای، قرمز، سفید، خاکستری یا آبی', 'yellow', 'سفید', 'شکست صدفی', 'حفره‌های سنگ‌های آتشفشانی و رسوبات سیلیسی', 'نگین انگشتر، حکاکی و کلکسیون.', 'نواربندی‌های ظریف و هم‌مرکز با سختی حدود ۷ دارد.', 'concentric', '#fbbf24', '#d97706', '#dc2626', '#fef3c7'],
+      ['jasper', 'جاسپر', 'Jasper', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (نهان‌بلور مات)', 'SiO₂ + Fe/Clay Inclusions', 6.8, '6.5 - 7', 2.65, 'مات تا شیشه‌ای ضعیف', 'earthy', 'قرمز آجری، زرد، قهوه‌ای یا سبز طرح‌دار', 'red', 'سفید یا زرد/قرمز کمرنگ', 'شکست صدفی', 'محیط‌های سیلیسی غنی از آهن و رسوبات آذرآواری', 'نگین، مهره و سنگ‌های تزئینی.', 'کالسدونی مات و متراکم با رنگ‌های غنی و سختی ۷ است.', 'speckled', '#dc2626', '#991b1b', '#f59e0b', '#fee2e2'],
+      ['turquoise', 'فیروزه', 'Turquoise', 'gemstones', 'mono', 'سه‌شیب (Triclinic - توده‌ای و رگه‌ای)', 'CuAl₆(PO₄)₄(OH)₈·4H₂O', 5.5, '5 - 6', 2.75, 'مومی تا نیمه‌شیشه‌ای', 'waxy', 'آبی فیروزه‌ای تا آبی مایل به سبز (گاهی با رگه‌های تیره)', 'blue', 'سفید مایل به آبی', 'شکست صدفی صاف', 'هوازدگی در مناطق خشک در مجاورت کانی‌های مس و آلومینیوم', 'انگشتر، زیورآلات و فیروزه‌کوبی.', 'رنگ آبی آسمانی/فیروزه‌ای خاص دارد و با چاقو به سختی خراشیده می‌شود.', 'cabochon_vein', '#67e8f9', '#06b6d4', '#0e7490', '#ecfeff'],
+      ['lapis_lazuli', 'لاجورد', 'Lapis Lazuli', 'gemstones', 'cubic', 'مکعبی (لازوریت + کلسیت + پیریت)', 'Lazurite + Calcite + Pyrite', 5.5, '5 - 5.5', 2.80, 'شیشه‌ای تا مومی', 'waxy', 'آبی لاجوردی عمیق با نقاط طلایی پیریت', 'blue', 'آبی روشن', 'شکست ناهموار', 'دگرگونی مجاورتی سنگ آهک با نفوذ توده‌های آذرین', 'جواهرسازی، نگارگری و اشیاء هنری.', 'آبی عمیق همراه با دانه‌های طلایی پیریت و رگه‌های سفید کلسیت است.', 'veined', '#3b82f6', '#1d4ed8', '#eab308', '#eff6ff'],
+      ['opal', 'اوپال', 'Precious Opal', 'gemstones', 'rock', 'بی‌شکل / آمورف آبدار (گویچه‌های سیلیسی)', 'SiO₂·nH₂O', 5.8, '5.5 - 6.5', 2.10, 'شیشه‌ای تا مرواریدی با بازی رنگ', 'vitreous', 'سفید، تیره یا نارنجی با جرقه‌های رنگین‌کمانی', 'white', 'سفید', 'شکست صدفی', 'رسوب ژل سیلیسی آبدار در شکاف سنگ‌ها', 'جواهرات خاص و نگین‌های کلکسیونی.', 'بازی رنگین‌کمانی زنده در زوایای مختلف نور دارد.', 'opal', '#ffffff', '#38bdf8', '#f43f5e', '#fef08a'],
+      ['amber', 'کهربا', 'Amber', 'gemstones', 'rock', 'بی‌شکل / آمورف آلی (رزین فسیلی)', 'Fossilized Tree Resin (C₁₀H₁₆O)', 2.2, '2 - 2.5', 1.08, 'صمغی تا شیشه‌ای', 'waxy', 'زرد عسلی، نارنجی طلایی یا قهوه‌ای شفاف', 'yellow', 'سفید تا زرد بسیار روشن', 'شکست صدفی', 'فسیل‌شدن صمغ درختان باستانی در رسوبات', 'جواهرسازی، تسبیح و نمونه‌های فسیلی.', 'بسیار سبک (چگالی حدود ۱.۰۸) است و با مالش الکتریسیته ساکن ایجاد می‌کند.', 'cabochon_clear', '#fde68a', '#f59e0b', '#92400e', '#fffbeb'],
+      ['pearl', 'مروارید', 'Pearl', 'gemstones', 'rock', 'آراگونیتی لایه‌ای آلی (صدفی)', 'CaCO₃ (Aragonite) + Conchiolin', 3.0, '2.5 - 4', 2.70, 'مرواریدی صدفی', 'waxy', 'سفید، کرم، نقره‌ای یا مشکی صدفی', 'white', 'سفید', 'لایه لایه صدفی', 'ترشح لایه‌های آراگونیت توسط نرم‌تنان صدفی', 'گردنبند، گوشواره و جواهرات کلاسیک.', 'درخشش صدفی نرم و سطح لایه‌ای دارد و در برابر اسیدها حساس است.', 'cabochon_clear', '#fffbeb', '#f1f5f9', '#cbd5e1', '#ffffff'],
+      ['tourmaline', 'تورمالین', 'Tourmaline', 'gemstones', 'hex', 'شش‌گوش / تری‌گونال (منشوری شیاردار)', 'Complex Borosilicate', 7.3, '7 - 7.5', 3.06, 'شیشه‌ای درخشان', 'vitreous', 'صورتی، سبز، آبی، مشکی یا دو رنگ', 'red', 'سفید', 'شکست صدفی تا نامنظم', 'پگماتیت‌های گرانیتی و شیست‌های دگرگونی', 'جواهرسازی و ابزارهای پیزوالکتریک.', 'تنوع رنگی بسیار زیاد و بلورهای منشوری شیاردار دارد.', 'watermelon', '#f472b6', '#ec4899', '#10b981', '#fdf2f8'],
+      ['peridot', 'زبرجد (پریدوت)', 'Peridot', 'gemstones', 'ortho', 'راست‌لوزی (Orthorhombic - اولیوین جواهری)', '(Mg,Fe)₂SiO₄', 6.8, '6.5 - 7', 3.34, 'شیشه‌ای چرب', 'vitreous', 'سبز زیتونی طلایی تا سبز مایل به زرد', 'green', 'سفید', 'شکست صدفی', 'بازالت‌ها و توده‌های فرامافیک گوشته‌ای', 'جواهرسازی و نگین‌های سبز گرم.', 'رنگ سبز زیتونی مایل به طلایی دارد و از زمرد زردتر است.', 'gem_faceted', '#bef264', '#84cc16', '#3f6212', '#f7fee7'],
+      ['spinel', 'اسپینل', 'Spinel', 'gemstones', 'cubic', 'مکعبی (Isometric - هشت‌وجهی)', 'MgAl₂O₄', 8.0, '8', 3.60, 'شیشه‌ای درخشان', 'vitreous', 'قرمز، صورتی، آبی کبالت یا ارغوانی', 'red', 'سفید', 'شکست صدفی', 'مرمرهای دگرگونی و نهشته‌های آبرفتی', 'جواهرسازی و کلکسیون.', 'بلورهای هشت‌وجهی و سختی ۸ دارد و اغلب با یاقوت اشتباه گرفته می‌شود.', 'gem_faceted', '#fb7185', '#e11d48', '#881337', '#fff1f2'],
+      ['zircon', 'زیرکن', 'Zircon', 'gemstones', 'ortho', 'چهارگوش (Tetragonal)', 'ZrSiO₄', 7.2, '6.5 - 7.5', 4.68, 'الماسی تا شیشه‌ای', 'adamantine', 'آبی، طلایی، قهوه‌ای، قرمز یا بی‌رنگ', 'blue', 'سفید', 'شکست صدفی تا نامنظم', 'گرانیت‌ها، سینیت‌ها و رسوبات آبرفتی', 'جواهرسازی و زمین‌شناسی (مقاوم‌ترین کانی برای سن‌سنجی).', 'چگالی بسیار بالا (~۴.۷) و جلای الماسی چشمگیر دارد.', 'gem_faceted', '#38bdf8', '#0284c7', '#0f172a', '#f0f9ff'],
+      ['moonstone', 'مون‌استون (سنگ ماه)', 'Moonstone', 'gemstones', 'mono', 'تک‌شیب (Monoclinic - فلدسپات آدولاریا)', '(Na,K)AlSi₃O₈', 6.2, '6 - 6.5', 2.58, 'مرواریدی با تابش آبی‌رنگ (آدولارسنس)', 'waxy', 'سفید شیری یا بی‌رنگ با تابش آبی متحرک', 'white', 'سفید', 'رخ در دو جهت', 'پگماتیت‌ها و سنگ‌های آذرین قلیایی', 'انگشتر و آویزهای جواهرات.', 'درخشش نرم و موج‌دار آبی یا سفید شبیه نور ماه زیر سطح آن حرکت می‌کند.', 'chatoyant', '#e0f2fe', '#bae6fd', '#64748b', '#ffffff'],
+      ['labradorite', 'لابرادوریت', 'Labradorite', 'gemstones', 'mono', 'سه‌شیب (Triclinic - پلاژیوکلاز با لابرادورسانس)', '(Ca,Na)(Al,Si)₄O₈', 6.2, '6 - 6.5', 2.70, 'شیشه‌ای با بازی رنگ آبی/سبز/طلایی', 'vitreous', 'خاکستری تیره با جرقه‌های آبی، سبز یا طلایی', 'blue', 'سفید', 'رخ کامل در دو جهت', 'آنورتوزیت‌ها و گابروها', 'جواهرسازی، کابوشن و سنگ‌های تزئینی.', 'در زاویه خاص نور، جرقه‌های درخشان آبی، فیروزه‌ای یا طلایی در سطح آن ظاهر می‌شود.', 'opal', '#334155', '#0284c7', '#10b981', '#e0f2fe'],
+      ['rhodonite', 'رودونیت', 'Rhodonite', 'gemstones', 'mono', 'سه‌شیب (Triclinic)', '(Mn,Fe,Mg,Ca)SiO₃', 6.0, '5.5 - 6.5', 3.57, 'شیشه‌ای تا مرواریدی', 'vitreous', 'صورتی تا قرمز مایل به رز با رگه‌های سیاه اکسید منگنز', 'red', 'سفید', 'رخ کامل منشوری', 'کانسارهای دگرگونی و هیدروترمال منگنز', 'نگین، مهره و اشیاء تزئینی.', 'رنگ صورتی/قرمز مایل به رز همراه با رگه‌های سیاه منگنز دارد.', 'cabochon_vein', '#f472b6', '#e11d48', '#18181b', '#ffe4e6'],
+      ['chrysocolla', 'کریزوکولا', 'Chrysocolla', 'gemstones', 'rock', 'بی‌شکل / نهان‌بلور سیلیکات مس آبدار', '(Cu,Al)₂H₂Si₂O₅(OH)₄·nH₂O', 3.0, '2 - 4', 2.20, 'مات تا شیشه‌ای/مومی', 'waxy', 'آبی آسمانی تا سبز فیروزه‌ای', 'blue', 'سبز روشن تا سفید مایل به آبی', 'شکست صدفی', 'منطقه اکسیدی کانی‌های مس', 'نگین‌های کابوشن و سنگ‌های تزئینی.', 'رنگ آبی-سبز شبیه فیروزه دارد اما سبک‌تر است و در آب کمی چسبنده/نرم‌تر می‌شود.', 'cabochon_vein', '#2dd4bf', '#0891b2', '#164e63', '#ccfbf1'],
+      ['tanzanite', 'تانزانیت', 'Tanzanite', 'gemstones', 'mono', 'راست‌لوزی (Orthorhombic - زوئیسیت آبی/بنفش)', 'Ca₂Al₃(SiO₄)₃(OH)', 6.5, '6 - 7', 3.35, 'شیشه‌ای درخشان', 'vitreous', 'آبی ویولت تا بنفش عمیق (چندمحوری)', 'blue', 'سفید', 'رخ کامل در یک جهت', 'سنگ‌های دگرگونی غنی از کلسیم و آلومینیوم', 'جواهرات لوکس و نگین‌های کلکسیونی.', 'چندرنگی قوی (پلی‌کروئیسم) آبی، بنفش و برنزی در زوایای مختلف دارد.', 'gem_faceted', '#818cf8', '#4f46e5', '#312e81', '#eef2ff'],
+
+      // --- 6. NATIVE METALS & ORES (12) ---
+      ['native_gold', 'طلای بومی', 'Native Gold', 'metals', 'cubic', 'مکعبی (Isometric - دانه‌ای، ورقه‌ای، رگه‌ای)', 'Au', 2.7, '2.5 - 3', 19.30, 'فلزی اصیل درخشان', 'metallic', 'زرد طلایی گرم و ثابت', 'yellow', 'زرد طلایی', 'فاقد رخ؛ چکش‌خواری و نرمی بالا', 'رگه‌های کوارتزی هیدروترمال و رسوبات آبرفتی طلا', 'جواهرسازی، ذخایر مالی، الکترونیک و هوافضا.', 'چگالی بسیار بالا (~۱۹.۳)، رنگ زرد پایدار و چکش‌خواری بدون خرد شدن دارد.', 'metal_nugget', '#fef08a', '#eab308', '#854d0e', '#ffffff'],
+      ['native_silver', 'نقره‌ی بومی', 'Native Silver', 'metals', 'cubic', 'مکعبی (Isometric - سیمی، شاخه‌ای، دانه‌ای)', 'Ag', 2.7, '2.5 - 3', 10.50, 'فلزی سفید نقره‌ای', 'metallic', 'سفید نقره‌ای درخشان (در هوا تیره می‌شود)', 'white', 'سفید نقره‌ای', 'فاقد رخ؛ چکش‌خوار و شکل‌پذیر', 'رگه‌های هیدروترمال و مناطق فوق‌غنی‌شده کانسارها', 'جواهرسازی، الکترونیک، پنل‌های خورشیدی و آینه.', 'بالاترین رسانایی الکتریکی و حرارتی را در میان فلزات دارد و چگالی آن حدود ۱۰.۵ است.', 'metal_nugget', '#f8fafc', '#cbd5e1', '#475569', '#ffffff'],
+      ['native_copper', 'مس بومی', 'Native Copper', 'metals', 'cubic', 'مکعبی (Isometric - شاخه‌ای یا توده‌ای)', 'Cu', 2.8, '2.5 - 3', 8.94, 'فلزی', 'metallic', 'قرمز مسی (در رطوبت گاهی با لایه سبز)', 'red', 'قرمز مسی درخشان', 'فاقد رخ؛ چکش‌خوار', 'بازالت‌های حامل مس و مناطق اکسیدی کانسارهای مس', 'کابل و سیم‌کشی برق، الکترونیک و آلیاژها.', 'رنگ قرمز مسی تازه خراش‌خورده، چگالی بالا (~۸.۹) و شکل‌پذیری مکانیکی دارد.', 'metal_nugget', '#fdba74', '#ea580c', '#7c2d12', '#fff7ed'],
+      ['native_platinum', 'پلاتین بومی', 'Native Platinum', 'metals', 'cubic', 'مکعبی (Isometric - دانه‌ای و پهن)', 'Pt', 4.2, '4 - 4.5', 21.45, 'فلزی سفید فولادی', 'metallic', 'خاکستری نقره‌ای روشن', 'white', 'خاکستری روشن', 'فاقد رخ؛ بسیار چکش‌خوار', 'سنگ‌های فرامافیک و رسوبات آبرفتی سنگین', 'کاتالیزور خودرو، جواهرسازی لوکس و شیمی.', 'چگالی فوق‌العاده بالا (~۲۱.۵) و مقاومت شیمیایی بسیار زیاد دارد.', 'metal_nugget', '#f1f5f9', '#94a3b8', '#334155', '#ffffff'],
+      ['meteoric_iron', 'آهن شهاب‌سنگی', 'Meteoric Iron', 'metals', 'cubic', 'مکعبی (آلیاژ آهن-نیکل با طرح ویدمن‌اشتاتن)', 'Fe-Ni', 4.5, '4 - 5', 7.85, 'فلزی', 'metallic', 'خاکستری فلزی با خطوط متقاطع هندسی', 'black', 'خاکستری تیره', 'رخ مکعبی آهن-نیکل', 'شهاب‌سنگ‌های آهنی و سنگی-آهنی فضایی', 'مطالعات کیهان‌شناسی و کلکسیون‌ها.', 'خاصیت مغناطیسی قوی و طرح خطوط هندسی متقاطع پس از صیقل و اچ دارد.', 'meteorite', '#e2e8f0', '#64748b', '#1e293b', '#ffffff'],
+      ['tin_cassiterite', 'قلع (کاسیتریت)', 'Tin / Cassiterite', 'metals', 'ortho', 'چهارگوش (Tetragonal - کانه اصلی قلع)', 'SnO₂', 6.5, '6 - 7', 6.95, 'الماسی تا چرب یا نیمه‌فلزی', 'adamantine', 'قهوه‌ای تیره تا سیاه', 'yellow', 'سفید تا خاکستری روشن', 'شکست نامنظم تا صدفی', 'پگماتیت‌های گرانیتی و رسوبات آبرفتی سنگین', 'استخراج فلز قلع، لحیم‌کاری و قلع‌اندود کردن.', 'سختی ۶ تا ۷ همراه با چگالی بسیار بالا (~۷) و جلای درخشان دارد.', 'prism_hex', '#78350f', '#451a03', '#1c1917', '#fef3c7'],
+      ['lead_ore', 'سرب (کانه گالن و کانسارهای سربی)', 'Lead Ore (Galena)', 'metals', 'cubic', 'مکعبی (Isometric)', 'PbS', 2.5, '2.5', 7.58, 'فلزی بسیار براق', 'metallic', 'خاکستری سربی نقره‌ای', 'black', 'خاکستری سربی', 'رخ مکعبی کامل در سه جهت', 'کانسارهای هیدروترمال و رسوبی-برون‌دمی سرب-روی', 'باتری‌های سرب-اسیدی، حفاظت تابشی و آلیاژها.', 'وزن بسیار سنگین نسبت به حجم و شکست مکعبی منظم دارد.', 'cubic', '#cbd5e1', '#64748b', '#1e293b', '#ffffff'],
+      ['zinc_ore', 'روی (کانه اسفالریت و کانسارهای روی)', 'Zinc Ore (Sphalerite)', 'metals', 'cubic', 'مکعبی (Isometric)', 'ZnS', 3.8, '3.5 - 4', 4.05, 'صمغی تا الماسی', 'adamantine', 'قهوه‌ای، کهربایی، سیاه یا زرد عسلی', 'yellow', 'قهوه‌ای روشن تا زرد', 'رخ کامل در شش جهت', 'کانسارهای هیدروترمال و کربناته روی-سرب', 'گالوانیزه‌کردن فولاد، آلیاژ برنج و باتری‌ها.', 'جلای صمغی/الماسی درخشان با سطوح رخ چندگانه و چگالی ~۴.', 'crystal_block', '#fbbf24', '#b45309', '#451a03', '#fef3c7'],
+      ['bauxite', 'آلومینیوم (بوکسیت)', 'Aluminum Ore (Bauxite)', 'metals', 'rock', 'توده‌ای پیزولیتی و خاکی (هیدروکسید آلومینیوم)', 'AlO(OH) + Al(OH)₃', 2.5, '1 - 3', 2.30, 'مات و خاکی', 'earthy', 'قهوه‌ای مایل به قرمز، زرد یا خاکستری با دانه‌های گرد', 'yellow', 'سفید تا زرد/قرمز کمرنگ', 'شکست خاکی یا پیزولیتی', 'هوازدگی شدید گرمسیری و مرطوب سنگ‌های آلومینیومی', 'مهم‌ترین منبع استخراج فلز آلومینیوم و نسوزها.', 'اغلب دانه‌های گرد ریز (پیزولیت) در زمینه رسی قرمز/قهوه‌ای دارد.', 'conglomerate', '#c2410c', '#9a3412', '#451a03', '#fed7aa'],
+      ['chromite', 'کرومیت', 'Chromite', 'metals', 'cubic', 'مکعبی (Isometric - هشت‌وجهی یا دانه‌ای)', 'FeCr₂O₄', 5.5, '5.5', 4.60, 'فلزی تا نیمه‌فلزی یا قهوه‌ای تیره', 'metallic', 'سیاه تا قهوه‌ای بسیار تیره', 'black', 'قهوه‌ای تیره', 'شکست نامنظم تا صدفی', 'توده‌های فرامافیک و لایه‌های پریدوتیتی', 'تولید فولاد ضدزنگ (استیل) و آجرهای نسوز.', 'کانه اصلی کروم با چگالی بالا (~۴.۶) و رنگ سیاه/قهوه‌ای تیره.', 'metallic_sphere', '#52525b', '#27272a', '#09090b', '#e4e4e7'],
+      ['molybdenite', 'مولیبدنیت', 'Molybdenite', 'metals', 'hex', 'شش‌گوش (Hexagonal - ورقه‌ای)', 'MoS₂', 1.5, '1 - 1.5', 4.70, 'فلزی چرب', 'metallic', 'خاکستری سربی مایل به آبی', 'black', 'خاکستری مایل به سبز', 'رخ قاعده‌ای ورقه‌ای بسیار نرم', 'کانسارهای پورفیری مس-مولیبدن و پگماتیت‌ها', 'آلیاژهای فولاد مقاوم در دمای بالا و روان‌کننده.', 'ظاهراً شبیه گرافیت است اما وزن مخصوص آن حدود دو برابر گرافیت است.', 'foliated', '#94a3b8', '#475569', '#1e293b', '#ffffff'],
+      ['chalcopyrite', 'کالکوپیریت', 'Chalcopyrite', 'metals', 'ortho', 'چهارگوش (Tetragonal)', 'CuFeS₂', 3.8, '3.5 - 4', 4.20, 'فلزی درخشان', 'metallic', 'زرد برنجی تیره (اغلب با هاله رنگین‌کمانی)', 'yellow', 'سیاه مایل به سبز', 'شکست نامنظم', 'کانسارهای پورفیری مس و رگه‌های هیدروترمال', 'مهم‌ترین کانه تولید مس در جهان.', 'رنگ زرد برنجی تیره‌تر از پیریت دارد و اغلب جلوه رنگین‌کمانی سطحی نشان می‌دهد.', 'metallic_sphere', '#fde047', '#ca8a04', '#a855f7', '#ffffff']
+    ];
+
+    const SPECIMENS = CATALOG_TUPLES.map((row) => ({
+      id: row[0],
+      nameFa: row[1],
+      nameEn: row[2],
+      category: row[3],
+      crystalFamily: row[4],
+      crystalSystem: row[5],
+      formula: row[6],
+      mohs: Number(row[7]) || 5,
+      mohsText: row[8],
+      density: Number(row[9]) || 2.6,
+      luster: row[10],
+      lusterCode: row[11],
+      colorFa: row[12],
+      colorGroup: row[13],
+      streak: row[14],
+      cleavageFracture: row[15],
+      formationEnv: row[16],
+      uses: row[17],
+      fieldTips: row[18],
+      visual: {
+        archetype: row[19],
+        primary: row[20],
+        secondary: row[21],
+        accent: row[22],
+        highlight: row[23]
+      }
+    }));
+
+    /* =====================================================================
+       2. DETERMINISTIC PRNG & REALISTIC SPECIMEN CANVAS RENDERER
+       ===================================================================== */
+    function stringHash(str) {
+      let h = 2166136261 >>> 0;
+      const s = String(str || 'spec');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function createRng(seed) {
+      let state = seed >>> 0;
+      return function () {
+        state |= 0;
+        state = (state + 0x6d2b79f5) | 0;
+        let t = Math.imul(state ^ (state >>> 15), 1 | state);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function ensureCanvasSize(canvas, w, h) {
+      if (!canvas) return;
+      canvas.width = w;
+      canvas.height = h;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+    }
+
+    function hexToRgb(hex) {
+      const clean = String(hex || '#888888').replace('#', '').trim();
+      const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean.padEnd(6, '0').slice(0, 6);
+      const n = parseInt(full, 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function clampByte(v) {
+      return v < 0 ? 0 : (v > 255 ? 255 : Math.round(v));
+    }
+
+    // Deterministic 2D hash & smooth value noise for procedural fBM micro-texture
+    function hash2D(ix, iy, seed) {
+      let h = (Math.imul(ix | 0, 374761393) + Math.imul(iy | 0, 668265263) + Math.imul(seed | 0, 1442695041)) >>> 0;
+      h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+    }
+
+    function smoothValueNoise(x, y, seed) {
+      const ix = Math.floor(x);
+      const iy = Math.floor(y);
+      const fx = x - ix;
+      const fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx);
+      const uy = fy * fy * (3 - 2 * fy);
+      const a = hash2D(ix, iy, seed);
+      const b = hash2D(ix + 1, iy, seed);
+      const c = hash2D(ix, iy + 1, seed);
+      const d = hash2D(ix + 1, iy + 1, seed);
+      return (a * (1 - ux) + b * ux) * (1 - uy) + (c * (1 - ux) + d * ux) * uy;
+    }
+
+    function fbm2D(x, y, seed, octaves = 4) {
+      let sum = 0;
+      let amp = 0.5;
+      let freq = 1;
+      let norm = 0;
+      for (let o = 0; o < octaves; o++) {
+        sum += smoothValueNoise(x * freq, y * freq, (seed + o * 97) >>> 0) * amp;
+        norm += amp;
+        amp *= 0.5;
+        freq *= 2.02;
+      }
+      return sum / (norm || 1);
+    }
+
+    function buildSilhouettePoints(archetype, cx, cy, rad, rng) {
+      const pts = [];
+      const isFacetedGem = archetype === 'gem_diamond' || archetype === 'gem_faceted' || archetype === 'gem_emerald';
+      if (isFacetedGem) {
+        const wTop = archetype === 'gem_emerald' ? rad * 0.62 : rad * 0.50;
+        const wMid = archetype === 'gem_emerald' ? rad * 0.86 : rad * 0.96;
+        const topY = cy - rad * 0.44;
+        const midY = cy - rad * 0.10;
+        const botY = cy + rad * 0.88;
+        return [
+          { x: cx - wTop, y: topY },
+          { x: cx + wTop, y: topY },
+          { x: cx + wMid, y: midY },
+          { x: cx, y: botY },
+          { x: cx - wMid, y: midY }
+        ];
+      }
+
+      if (archetype === 'cubic' || archetype === 'crystal_block') {
+        const s = rad * 0.78;
+        return [
+          { x: cx, y: cy - s * 1.02 },
+          { x: cx + s * 0.92, y: cy - s * 0.48 },
+          { x: cx + s * 0.92, y: cy + s * 0.52 },
+          { x: cx, y: cy + s * 1.04 },
+          { x: cx - s * 0.92, y: cy + s * 0.52 },
+          { x: cx - s * 0.92, y: cy - s * 0.48 }
+        ];
+      }
+
+      if (archetype === 'prism_hex') {
+        const pw = rad * 0.62;
+        const ph = rad * 1.04;
+        const tip = pw * 0.68;
+        return [
+          { x: cx, y: cy - ph * 0.5 - tip },
+          { x: cx + pw, y: cy - ph * 0.42 },
+          { x: cx + pw * 0.94, y: cy + ph * 0.46 },
+          { x: cx, y: cy + ph * 0.58 },
+          { x: cx - pw * 0.94, y: cy + ph * 0.46 },
+          { x: cx - pw, y: cy - ph * 0.42 }
+        ];
+      }
+
+      const smoothTypes = ['cabochon_vein', 'cabochon_clear', 'concentric', 'opal', 'chatoyant', 'metallic_sphere', 'watermelon'];
+      const isSmooth = smoothTypes.includes(archetype);
+      const count = isSmooth ? 64 : 42;
+      const p1 = rng() * Math.PI * 2;
+      const p2 = rng() * Math.PI * 2;
+      const p3 = rng() * Math.PI * 2;
+
+      for (let i = 0; i < count; i++) {
+        const ang = (i / count) * Math.PI * 2;
+        const mod = isSmooth
+          ? 1.0
+          : (archetype === 'metal_nugget'
+              ? 0.92 + 0.06 * Math.sin(ang * 4 + p1) + 0.03 * Math.cos(ang * 7 + p2)
+              : 0.86 + 0.09 * Math.sin(ang * 3 + p1) + 0.05 * Math.cos(ang * 5 + p2) + 0.025 * Math.sin(ang * 11 + p3));
+        const r = rad * mod;
+        pts.push({
+          x: cx + Math.cos(ang) * r * 1.06,
+          y: cy + Math.sin(ang) * r * 0.92
+        });
+      }
+      return pts;
+    }
+
+    function tracePolygonPath(ctx, pts) {
+      ctx.beginPath();
+      for (let i = 0; i < pts.length; i++) {
+        if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+        else ctx.lineTo(pts[i].x, pts[i].y);
+      }
+      ctx.closePath();
+    }
+
+    // Pixel-buffer fBM rock/mineral/gem/metal grain generator
+    function paintProceduralPixelBuffer(ctx, item, bounds, lx, ly) {
+      const { minX, minY, maxX, maxY } = bounds;
+      const x0 = Math.max(0, Math.floor(minX));
+      const y0 = Math.max(0, Math.floor(minY));
+      const x1 = Math.min(ctx.canvas.width, Math.ceil(maxX));
+      const y1 = Math.min(ctx.canvas.height, Math.ceil(maxY));
+      const bw = Math.max(1, x1 - x0);
+      const bh = Math.max(1, y1 - y0);
+
+      const vis = item.visual;
+      const [pR, pG, pB] = hexToRgb(vis.primary);
+      const [sR, sG, sB] = hexToRgb(vis.secondary);
+      const [aR, aG, aB] = hexToRgb(vis.accent);
+      const [hR, hG, hB] = hexToRgb(vis.highlight);
+
+      const seed = stringHash(item.id);
+      const cx = (minX + maxX) * 0.5;
+      const cy = (minY + maxY) * 0.5;
+      const rad = Math.max(12, Math.min(maxX - minX, maxY - minY) * 0.5);
+      const arch = vis.archetype;
+
+      const imgData = ctx.getImageData(x0, y0, bw, bh);
+      const buf = imgData.data;
+
+      for (let py = 0; py < bh; py++) {
+        const wy = y0 + py;
+        const ny = (wy - cy) / rad;
+        for (let px = 0; px < bw; px++) {
+          const wx = x0 + px;
+          const nx = (wx - cx) / rad;
+          const idx = (py * bw + px) * 4;
+
+          // 3D spherical/cushion normal approximation inside silhouette
+          const r2 = Math.min(0.98, nx * nx + ny * ny);
+          const nz = Math.sqrt(Math.max(0.04, 1 - r2));
+          const ndotl = Math.max(0.15, nx * lx + ny * ly * 0.85 + nz * 0.65);
+
+          // Multi-scale fBM grain
+          const coarse = fbm2D(wx * 0.065, wy * 0.065, seed, 4);
+          const fine = fbm2D(wx * 0.24, wy * 0.24, (seed + 503) >>> 0, 3);
+          const micro = hash2D(wx, wy, (seed + 911) >>> 0);
+
+          let r = pR * (1 - coarse) + sR * coarse;
+          let g = pG * (1 - coarse) + sG * coarse;
+          let b = pB * (1 - coarse) + sB * coarse;
+
+          if (item.category === 'igneous') {
+            if (arch === 'speckled') {
+              // Plutonic interlocking quartz/feldspar/biotite crystalline cells
+              const cell = fbm2D(wx * 0.14 + coarse * 1.4, wy * 0.14 - coarse * 1.1, (seed + 211) >>> 0, 3);
+              if (cell > 0.66) { r = aR * 0.85; g = aG * 0.85; b = aB * 0.85; }
+              else if (cell < 0.30) { r = hR; g = hG; b = hB; }
+            } else if (arch === 'porphyry') {
+              const pheno = smoothValueNoise(wx * 0.085, wy * 0.085, (seed + 317) >>> 0);
+              if (pheno > 0.72) {
+                r = hR * 0.92 + pR * 0.08;
+                g = hG * 0.92 + pG * 0.08;
+                b = hB * 0.92 + pB * 0.08;
+              }
+            } else if (arch === 'banded') {
+              const flow = Math.sin(ny * 7.5 + coarse * 4.2) * 0.5 + 0.5;
+              r = r * (1 - flow * 0.45) + aR * (flow * 0.45);
+              g = g * (1 - flow * 0.45) + aG * (flow * 0.45);
+              b = b * (1 - flow * 0.45) + aB * (flow * 0.45);
+            }
+          } else if (item.category === 'sedimentary') {
+            if (arch === 'banded' || arch === 'sedimentary') {
+              const bed = Math.sin(wy * 0.26 + coarse * 3.0) * 0.5 + 0.5;
+              const strata = smoothValueNoise(wx * 0.03, wy * 0.32, (seed + 401) >>> 0);
+              r = r * 0.6 + (sR * bed + aR * strata) * 0.25;
+              g = g * 0.6 + (sG * bed + aG * strata) * 0.25;
+              b = b * 0.6 + (sB * bed + aB * strata) * 0.25;
+            } else if (arch === 'sandstone') {
+              const sand = hash2D(Math.floor(wx * 0.5), Math.floor(wy * 0.5), (seed + 607) >>> 0);
+              r = r * 0.65 + (sand > 0.5 ? hR : aR) * 0.35;
+              g = g * 0.65 + (sand > 0.5 ? hG : aG) * 0.35;
+              b = b * 0.65 + (sand > 0.5 ? hB : aB) * 0.35;
+            }
+          } else if (item.category === 'metamorphic') {
+            const warp = fbm2D(wx * 0.05, wy * 0.05, (seed + 701) >>> 0, 3) * 4.8;
+            const foliation = Math.sin(wy * 0.28 + warp) * 0.5 + 0.5;
+            if (arch === 'foliated') {
+              const micaGlint = Math.pow(Math.max(0, Math.sin((wx * 0.22 + wy * 0.35 + warp * 2))), 6) * 45;
+              r = r * (1 - foliation * 0.5) + aR * (foliation * 0.5) + micaGlint;
+              g = g * (1 - foliation * 0.5) + aG * (foliation * 0.5) + micaGlint;
+              b = b * (1 - foliation * 0.5) + aB * (foliation * 0.5) + micaGlint;
+            } else if (arch === 'banded' || arch === 'veined') {
+              const stripe = Math.pow(foliation, 1.4);
+              r = sR * (1 - stripe) + (arch === 'veined' ? hR : pR) * stripe;
+              g = sG * (1 - stripe) + (arch === 'veined' ? hG : pG) * stripe;
+              b = sB * (1 - stripe) + (arch === 'veined' ? hB : pB) * stripe;
+            }
+          } else if (item.category === 'gemstones') {
+            if (arch === 'opal') {
+              const play = fbm2D(wx * 0.16, wy * 0.16, (seed + 809) >>> 0, 3);
+              const shift = Math.sin((nx * lx + ny * ly + play) * 11) * 0.5 + 0.5;
+              r = r * 0.65 + (shift > 0.65 ? hR : (shift < 0.3 ? pR : sR)) * 0.35;
+              g = g * 0.65 + (shift > 0.65 ? hG : (shift < 0.3 ? pG : sG)) * 0.35;
+              b = b * 0.65 + (shift > 0.65 ? hB : (shift < 0.3 ? pB : sB)) * 0.35;
+            } else if (arch === 'chatoyant') {
+              const band = Math.exp(-Math.pow((nx - lx * 0.25) * 6.5, 2)) * 95;
+              r += band; g += band; b += band;
+            }
+          } else if (item.category === 'metals') {
+            // Brushed metallic specular sheen + micro-grain
+            const brush = fbm2D(wx * 0.04, wy * 0.42, (seed + 919) >>> 0, 3);
+            const spec = Math.pow(Math.max(0, ndotl), item.lusterCode === 'metallic' ? 7 : 3) * (item.lusterCode === 'metallic' ? 88 : 42);
+            r = r * (0.78 + brush * 0.32) + spec;
+            g = g * (0.78 + brush * 0.32) + spec;
+            b = b * (0.78 + brush * 0.32) + spec;
+          }
+
+          // Micro grain & directional shading + edge ambient occlusion
+          const grainDelta = (fine - 0.5) * 34 + (micro - 0.5) * 14;
+          const ao = 1 - Math.pow(r2, 2.2) * 0.36;
+          const shade = (0.48 + ndotl * 0.68) * ao;
+
+          buf[idx] = clampByte((r + grainDelta) * shade);
+          buf[idx + 1] = clampByte((g + grainDelta) * shade);
+          buf[idx + 2] = clampByte((b + grainDelta) * shade);
+          buf[idx + 3] = 255;
+        }
+      }
+
+      ctx.putImageData(imgData, x0, y0);
+    }
+
+    function drawRealisticSpecimen(canvas, item, lightAngleDeg = 315) {
+      if (!canvas || !item) return;
+      try {
+        const w = canvas.width || 144;
+        const h = canvas.height || 144;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const rad = Math.min(w, h) * 0.38;
+        const vis = item.visual || {
+          archetype: 'speckled',
+          primary: '#94a3b8',
+          secondary: '#475569',
+          accent: '#1e293b',
+          highlight: '#ffffff'
+        };
+        const rng = createRng(stringHash(item.id));
+        const radLight = ((Number(lightAngleDeg) || 315) * Math.PI) / 180;
+        const lx = Math.cos(radLight);
+        const ly = Math.sin(radLight);
+
+        // Ground shadow beneath specimen
+        ctx.save();
+        ctx.translate(cx - lx * 4, cy + rad * 0.94);
+        ctx.scale(1.04, 0.23);
+        const shGrad = ctx.createRadialGradient(0, 0, rad * 0.1, 0, 0, rad * 1.15);
+        shGrad.addColorStop(0, 'rgba(0, 0, 0, 0.56)');
+        shGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = shGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, rad * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const pts = buildSilhouettePoints(vis.archetype, cx, cy, rad, rng);
+        let minX = w, minY = h, maxX = 0, maxY = 0;
+        for (let i = 0; i < pts.length; i++) {
+          if (pts[i].x < minX) minX = pts[i].x;
+          if (pts[i].y < minY) minY = pts[i].y;
+          if (pts[i].x > maxX) maxX = pts[i].x;
+          if (pts[i].y > maxY) maxY = pts[i].y;
+        }
+
+        // Clip to specimen silhouette & paint procedural fBM pixel grain
+        ctx.save();
+        tracePolygonPath(ctx, pts);
+        ctx.clip();
+        paintProceduralPixelBuffer(ctx, item, { minX, minY, maxX, maxY }, lx, ly);
+
+        // Category-specific geological macro/micro features
+        if (vis.archetype === 'gem_diamond' || vis.archetype === 'gem_faceted' || vis.archetype === 'gem_emerald') {
+          renderRealisticGemFacets(ctx, vis, cx, cy, rad, lx, ly);
+        } else if (vis.archetype === 'cubic' || vis.archetype === 'crystal_block') {
+          renderRealisticCrystalPlanes(ctx, vis, cx, cy, rad, lx, ly, rng);
+        } else if (vis.archetype === 'prism_hex') {
+          renderRealisticPrismPlanes(ctx, vis, cx, cy, rad, lx, ly);
+        } else if (vis.archetype === 'vesicular') {
+          renderVesicularCavities(ctx, cx, cy, rad, lx, ly, rng);
+        } else if (vis.archetype === 'conglomerate' || vis.archetype === 'breccia') {
+          renderClasticFragments(ctx, vis, cx, cy, rad, lx, ly, rng);
+        } else if (vis.archetype === 'concentric') {
+          renderConcentricAgateBands(ctx, vis, cx, cy, rad, rng);
+        } else if (vis.archetype === 'veined' || vis.archetype === 'cabochon_vein') {
+          renderMineralVeins(ctx, vis, cx, cy, rad, rng);
+        } else if (vis.archetype === 'meteorite') {
+          renderWidmanstattenLines(ctx, cx, cy, rad);
+        } else if (vis.archetype === 'porphyry' || vis.archetype === 'eclogite') {
+          renderPhenocrysts(ctx, vis, cx, cy, rad, lx, ly, rng);
+        }
+
+        // Crisp 3D rim bevel along silhouette edge
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 1.25;
+        tracePolygonPath(ctx, pts);
+        ctx.stroke();
+        ctx.restore();
+      } catch (_err) {
+        // Keep rendering resilient on any canvas error
+      }
+    }
+
+    function renderRealisticGemFacets(ctx, vis, cx, cy, rad, lx, ly) {
+      const wTop = vis.archetype === 'gem_emerald' ? rad * 0.56 : rad * 0.44;
+      const wMid = vis.archetype === 'gem_emerald' ? rad * 0.78 : rad * 0.88;
+      const topY = cy - rad * 0.36;
+      const midY = cy - rad * 0.06;
+      const botY = cy + rad * 0.80;
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 1;
+
+      // Table & crown facets
+      ctx.beginPath();
+      ctx.moveTo(cx - wTop, topY);
+      ctx.lineTo(cx + wTop, topY);
+      ctx.lineTo(cx + wMid, midY);
+      ctx.lineTo(cx, botY);
+      ctx.lineTo(cx - wMid, midY);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Pavilion star/spoke lines
+      ctx.beginPath();
+      ctx.moveTo(cx - wTop * 0.5, midY);
+      ctx.lineTo(cx, botY);
+      ctx.moveTo(cx + wTop * 0.5, midY);
+      ctx.lineTo(cx, botY);
+      ctx.moveTo(cx - wMid, midY);
+      ctx.lineTo(cx + wMid, midY);
+      ctx.stroke();
+
+      // Specular internal flash
+      const fg = ctx.createRadialGradient(cx + lx * 10, topY + 6 + ly * 4, 1, cx, cy, rad * 0.8);
+      fg.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+      fg.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = fg;
+      ctx.fillRect(cx - rad, topY - 10, rad * 2, botY - topY + 14);
+    }
+
+    function renderRealisticCrystalPlanes(ctx, vis, cx, cy, rad, lx, ly, rng) {
+      const s = rad * 0.74;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 1.15;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - s * 0.96);
+      ctx.lineTo(cx, cy + s * 0.04);
+      ctx.lineTo(cx - s * 0.88, cy - s * 0.45);
+      ctx.moveTo(cx, cy + s * 0.04);
+      ctx.lineTo(cx + s * 0.88, cy - s * 0.45);
+      ctx.moveTo(cx, cy + s * 0.04);
+      ctx.lineTo(cx, cy + s * 0.98);
+      ctx.stroke();
+
+      // Subtle cleavage striations
+      for (let i = 0; i < 4; i++) {
+        const off = (rng() - 0.5) * s * 0.6;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.beginPath();
+        ctx.moveTo(cx + off, cy - s * 0.5);
+        ctx.lineTo(cx + off + lx * 4, cy + s * 0.4 + ly * 2);
+        ctx.stroke();
+      }
+    }
+
+    function renderRealisticPrismPlanes(ctx, vis, cx, cy, rad, lx, ly) {
+      const pw = rad * 0.58;
+      const ph = rad * 0.98;
+      const tip = pw * 0.65;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+      ctx.lineWidth = 1.15;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - ph * 0.5 - tip);
+      ctx.lineTo(cx - pw * 0.32, cy - ph * 0.34);
+      ctx.lineTo(cx + pw * 0.34, cy - ph * 0.34);
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - pw * 0.32, cy - ph * 0.34);
+      ctx.lineTo(cx - pw * 0.32, cy + ph * 0.52);
+      ctx.moveTo(cx + pw * 0.34, cy - ph * 0.34);
+      ctx.lineTo(cx + pw * 0.34, cy + ph * 0.52);
+      ctx.stroke();
+
+      const hl = ctx.createLinearGradient(cx + lx * 14, cy - ph * 0.4, cx - lx * 14, cy + ph * 0.4);
+      hl.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
+      hl.addColorStop(1, 'rgba(0, 0, 0, 0.22)');
+      ctx.fillStyle = hl;
+      ctx.fillRect(cx - pw, cy - ph * 0.6, pw * 2, ph * 1.2);
+    }
+
+    function renderVesicularCavities(ctx, cx, cy, rad, lx, ly, rng) {
+      for (let i = 0; i < 38; i++) {
+        const vx = cx + (rng() - 0.5) * rad * 1.55;
+        const vy = cy + (rng() - 0.5) * rad * 1.42;
+        const vr = 1.5 + rng() * 3.8;
+
+        // Lit inner rim opposite shadow
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        ctx.beginPath();
+        ctx.arc(vx + lx * 0.8, vy + ly * 0.8, vr * 1.05, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Deep gas cavity interior
+        ctx.fillStyle = 'rgba(5, 8, 16, 0.78)';
+        ctx.beginPath();
+        ctx.arc(vx, vy, vr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function renderClasticFragments(ctx, vis, cx, cy, rad, lx, ly, rng) {
+      const isBreccia = vis.archetype === 'breccia';
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const fx = cx + (rng() - 0.5) * rad * 1.45;
+        const fy = cy + (rng() - 0.5) * rad * 1.32;
+        const fr = 4.5 + rng() * 6.5;
+        const col = i % 2 === 0 ? vis.primary : vis.highlight;
+
+        ctx.save();
+        ctx.translate(fx, fy);
+        ctx.rotate(rng() * Math.PI);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        if (isBreccia) {
+          ctx.moveTo(-fr, -fr * 0.55);
+          ctx.lineTo(fr * 0.7, -fr * 0.9);
+          ctx.lineTo(fr * 0.95, fr * 0.65);
+          ctx.lineTo(-fr * 0.35, fr * 0.9);
+        } else {
+          ctx.ellipse(0, 0, fr, fr * 0.68, 0, 0, Math.PI * 2);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function renderConcentricAgateBands(ctx, vis, cx, cy, rad, rng) {
+      const ox = cx + (rng() - 0.5) * 10;
+      const oy = cy + (rng() - 0.5) * 10;
+      for (let k = 7; k >= 1; k--) {
+        ctx.strokeStyle = k % 2 === 0 ? vis.highlight + 'b8' : vis.accent + '9c';
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.ellipse(ox, oy, rad * k * 0.115, rad * k * 0.095, 0.25, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    function renderMineralVeins(ctx, vis, cx, cy, rad, rng) {
+      for (let v = 0; v < 5; v++) {
+        const yStart = cy - rad * 0.72 + v * (rad * 0.36);
+        ctx.strokeStyle = v % 2 === 0 ? vis.highlight + 'b0' : vis.accent + '96';
+        ctx.lineWidth = 1.2 + rng() * 1.4;
+        ctx.beginPath();
+        ctx.moveTo(cx - rad * 1.05, yStart);
+        ctx.bezierCurveTo(
+          cx - rad * 0.35,
+          yStart + (rng() - 0.5) * 24,
+          cx + rad * 0.35,
+          yStart + (rng() - 0.5) * 24,
+          cx + rad * 1.05,
+          yStart + (rng() - 0.5) * 16
+        );
+        ctx.stroke();
+      }
+    }
+
+    function renderWidmanstattenLines(ctx, cx, cy, rad) {
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = 1;
+      for (let i = -5; i <= 5; i++) {
+        const d = i * (rad * 0.17);
+        ctx.beginPath();
+        ctx.moveTo(cx - rad, cy + d - rad * 0.45);
+        ctx.lineTo(cx + rad, cy + d + rad * 0.45);
+        ctx.moveTo(cx - rad, cy + d + rad * 0.45);
+        ctx.lineTo(cx + rad, cy + d - rad * 0.45);
+        ctx.stroke();
+      }
+    }
+
+    function renderPhenocrysts(ctx, vis, cx, cy, rad, lx, ly, rng) {
+      const n = vis.archetype === 'eclogite' ? 18 : 22;
+      for (let i = 0; i < n; i++) {
+        const px = cx + (rng() - 0.5) * rad * 1.4;
+        const py = cy + (rng() - 0.5) * rad * 1.3;
+        const pr = 3.2 + rng() * 4.5;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(rng() * Math.PI);
+        ctx.fillStyle = vis.archetype === 'eclogite' ? vis.secondary : vis.highlight;
+        ctx.beginPath();
+        ctx.moveTo(-pr, -pr * 0.6);
+        ctx.lineTo(pr * 0.8, -pr * 0.75);
+        ctx.lineTo(pr, pr * 0.65);
+        ctx.lineTo(-pr * 0.7, pr * 0.8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.35)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    /* =====================================================================
+       3. CATALOG FILTERING, SORTING & SYNCHRONOUS CARD POPULATION
+       ===================================================================== */
+    let activeCategory = 'all';
+
+    function selectCategory(catId) {
+      activeCategory = catId || 'all';
+      const sel = document.getElementById('categoryFilter');
+      if (sel) sel.value = activeCategory;
+      renderCategoryPills();
+      renderCatalogGrid();
+    }
+
+    function renderCategoryPills() {
+      const wrap = document.getElementById('categoryPillsContainer');
+      if (!wrap) return;
+      wrap.innerHTML = CATEGORY_META.map((c) => {
+        const count = c.id === 'all' ? SPECIMENS.length : SPECIMENS.filter((s) => s.category === c.id).length;
+        const activeCls = activeCategory === c.id ? 'active' : '';
+        return `
+          <button type="button" class="pill-btn ${activeCls}" onclick="selectCategory('${c.id}')">
+            <span style="width:8px;height:8px;border-radius:50%;background:${c.color};flex-shrink:0;"></span>
+            <span>${c.label} (${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function resetCatalogFilters() {
+      const qEl = document.getElementById('searchInput');
+      const cEl = document.getElementById('crystalFilter');
+      const sEl = document.getElementById('sortFilter');
+      if (qEl) qEl.value = '';
+      if (cEl) cEl.value = 'all';
+      if (sEl) sEl.value = 'default';
+      selectCategory('all');
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('specimenCardsGrid');
+      const badge = document.getElementById('loadedBadge');
+      const countText = document.getElementById('visibleCountText');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      if (!grid) return;
+
+      const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const crystalFam = document.getElementById('crystalFilter')?.value || 'all';
+      const sortMode = document.getElementById('sortFilter')?.value || 'default';
+
+      let filtered = SPECIMENS.filter((item) => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const matchFam = crystalFam === 'all' || item.crystalFamily === crystalFam;
+        const matchQuery = !query ||
+          item.nameFa.toLowerCase().includes(query) ||
+          item.nameEn.toLowerCase().includes(query) ||
+          item.formula.toLowerCase().includes(query) ||
+          item.colorFa.toLowerCase().includes(query) ||
+          item.luster.toLowerCase().includes(query) ||
+          item.crystalSystem.toLowerCase().includes(query) ||
+          item.uses.toLowerCase().includes(query) ||
+          item.formationEnv.toLowerCase().includes(query);
+        return matchCat && matchFam && matchQuery;
+      });
+
+      if (sortMode === 'mohs-desc') filtered.sort((a, b) => b.mohs - a.mohs);
+      if (sortMode === 'mohs-asc') filtered.sort((a, b) => a.mohs - b.mohs);
+      if (sortMode === 'density-desc') filtered.sort((a, b) => b.density - a.density);
+      if (sortMode === 'density-asc') filtered.sort((a, b) => a.density - b.density);
+
+      const isFiltered = activeCategory !== 'all' || crystalFam !== 'all' || query !== '' || sortMode !== 'default';
+      if (resetBtn) resetBtn.classList.toggle('hidden', !isFiltered);
+      if (countText) countText.textContent = `نمایش ${filtered.length} از ${SPECIMENS.length} نمونه`;
+
+      grid.innerHTML = filtered.map((item) => {
+        const catObj = CATEGORY_META.find((c) => c.id === item.category) || CATEGORY_META[0];
+        const shortLuster = item.luster.split(' ')[0];
+        return `
+          <article class="glass-card specimen-card" onclick="openSpecimenModal('${item.id}')">
+            <div>
+              <div class="card-head-row">
+                <span class="cat-chip" style="color:${catObj.color};">${catObj.label}</span>
+                <span class="formula-chip" title="${item.formula}">${item.formula}</span>
+              </div>
+              <div class="canvas-stage">
+                <canvas id="spec-cvs-${item.id}" width="144" height="144" class="specimen-canvas"></canvas>
+              </div>
+            </div>
+
+            <div>
+              <div class="card-title-row">
+                <h2 class="card-name-fa">${item.nameFa}</h2>
+                <span class="card-name-en" title="${item.nameEn}">${item.nameEn}</span>
+              </div>
+              <p class="card-desc" title="${item.colorFa}">${item.colorFa}</p>
+              <div class="card-crystal-line" title="${item.crystalSystem}">بلور/بافت: ${item.crystalSystem}</div>
+              <div class="metrics-bar">
+                <div>
+                  <span class="m-label">سختی موس</span>
+                  <span class="m-val" style="color:var(--accent-amber);">${item.mohsText}</span>
+                </div>
+                <div style="border-right:1px solid var(--border-glass);border-left:1px solid var(--border-glass);">
+                  <span class="m-label">چگالی</span>
+                  <span class="m-val" style="color:var(--accent-sapphire);" dir="ltr">${item.density}</span>
+                </div>
+                <div>
+                  <span class="m-label">جلا</span>
+                  <span class="m-val" style="color:var(--accent-emerald);">${shortLuster}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      let okCount = 0;
+      for (let i = 0; i < filtered.length; i++) {
+        const sp = filtered[i];
+        const cvs = document.getElementById(`spec-cvs-${sp.id}`);
+        if (cvs) {
+          ensureCanvasSize(cvs, 144, 144);
+          drawRealisticSpecimen(cvs, sp, 315);
+          okCount++;
+        }
+      }
+
+      if (badge) {
+        badge.textContent = `${okCount} / ${SPECIMENS.length} نمونه`;
+      }
+    }
+
+    /* =====================================================================
+       4. DETAIL MODAL (LIGHT ANGLE SLIDER, 3D LATTICE WIREFRAME & BACK BTN)
+       ===================================================================== */
+    let latticeRafId = null;
+
+    function openSpecimenModal(id) {
+      const item = SPECIMENS.find((s) => s.id === id);
+      if (!item) return;
+
+      const catObj = CATEGORY_META.find((c) => c.id === item.category) || CATEGORY_META[0];
+      const catBadge = document.getElementById('detailCatBadge');
+      const formBadge = document.getElementById('detailFormulaBadge');
+      if (catBadge) {
+        catBadge.textContent = catObj.label;
+        catBadge.style.color = catObj.color;
+      }
+      if (formBadge) {
+        formBadge.textContent = item.formula;
+      }
+
+      const body = document.getElementById('detailBodyContainer');
+      if (!body) return;
+
+      body.innerHTML = `
+        <div class="detail-top-grid">
+          <div class="glass-card" style="border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;">
+            <div class="canvas-stage" style="width:210px;height:210px;">
+              <canvas id="modalSpecimenCanvas" width="190" height="190" style="width:190px;height:190px;cursor:ew-resize;"></canvas>
+            </div>
+            <div style="width:100%;">
+              <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-sub);">
+                <span>زاویه تابش نور (اسلایدر یا حرکت افقی):</span>
+                <span id="modalLightDeg" style="font-family:monospace;color:var(--accent-sapphire);">315°</span>
+              </div>
+              <input type="range" id="modalLightSlider" min="0" max="360" value="315" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              ${[item.visual.primary, item.visual.secondary, item.visual.accent, item.visual.highlight]
+                .map((hex) => `<span style="width:20px;height:20px;border-radius:50%;background:${hex};border:1px solid rgba(255,255,255,0.45);"></span>`)
+                .join('')}
+            </div>
+          </div>
+
+          <div>
+            <h2 id="detailTitleHeading" style="margin:0;font-size:1.25rem;font-weight:900;">
+              ${item.nameFa} <span style="font-size:0.84rem;font-weight:600;color:var(--text-muted);" dir="ltr">(${item.nameEn})</span>
+            </h2>
+            <p style="margin:4px 0 12px;font-size:0.8rem;color:var(--text-sub);">${item.colorFa}</p>
+
+            <div class="detail-specs-grid">
+              <div class="detail-spec-item">
+                <span class="m-label">سختی موس (Mohs)</span>
+                <strong style="color:var(--accent-amber);">${item.mohsText} از ۱۰</strong>
+              </div>
+              <div class="detail-spec-item">
+                <span class="m-label">چگالی (وزن مخصوص)</span>
+                <strong style="color:var(--accent-sapphire);" dir="ltr">${item.density} g/cm³</strong>
+              </div>
+              <div class="detail-spec-item">
+                <span class="m-label">جلای سطح</span>
+                <strong>${item.luster}</strong>
+              </div>
+              <div class="detail-spec-item">
+                <span class="m-label">رنگ خط اثر (Streak)</span>
+                <strong style="color:var(--accent-rose);">${item.streak}</strong>
+              </div>
+              <div class="detail-spec-item">
+                <span class="m-label">رخ و شکستگی</span>
+                <strong>${item.cleavageFracture}</strong>
+              </div>
+              <div class="detail-spec-item">
+                <span class="m-label">ساختار بلوری / بافت</span>
+                <strong style="color:var(--accent-amethyst);">${item.crystalSystem}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-bottom-grid">
+          <div class="detail-spec-item" style="text-align:center;">
+            <div style="font-weight:800;font-size:0.78rem;color:var(--accent-amethyst);margin-bottom:4px;">شبکه بلوری چرخان</div>
+            <canvas id="modalLatticeCanvas" width="110" height="110" style="width:110px;height:110px;display:block;margin:0 auto;"></canvas>
+            <div style="font-size:0.72rem;color:var(--text-sub);margin-top:4px;">${item.crystalSystem}</div>
+          </div>
+
+          <div class="detail-spec-item">
+            <div style="font-weight:800;font-size:0.8rem;color:var(--accent-emerald);margin-bottom:6px;">محیط تشکیل و کاربردها</div>
+            <p style="margin:0 0 8px;font-size:0.76rem;color:var(--text-sub);">${item.uses}</p>
+            <div style="font-size:0.72rem;color:var(--text-muted);"><strong>محیط تشکیل:</strong> ${item.formationEnv}</div>
+          </div>
+
+          <div class="detail-spec-item" style="border-color:rgba(251,191,36,0.4);">
+            <div style="font-weight:800;font-size:0.8rem;color:var(--accent-amber);margin-bottom:6px;">راهنمای تشخیص میدانی و بصری</div>
+            <p style="margin:0;font-size:0.76rem;color:var(--text-sub);">${item.fieldTips}</p>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('specimenModal');
+      if (modal) {
+        modal.classList.add('open');
+        try {
+          history.pushState({ openSpecimen: id }, '', `#specimen-${id}`);
+        } catch (_e) {}
+      }
+
+      const heroCvs = document.getElementById('modalSpecimenCanvas');
+      const slider = document.getElementById('modalLightSlider');
+      const degTxt = document.getElementById('modalLightDeg');
+
+      ensureCanvasSize(heroCvs, 190, 190);
+      drawRealisticSpecimen(heroCvs, item, 315);
+
+      if (slider) {
+        slider.addEventListener('input', (ev) => {
+          const deg = Number(ev.target.value) || 0;
+          if (degTxt) degTxt.textContent = `${deg}°`;
+          drawRealisticSpecimen(heroCvs, item, deg);
+        });
+      }
+
+      if (heroCvs) {
+        heroCvs.addEventListener('pointermove', (ev) => {
+          const rect = heroCvs.getBoundingClientRect();
+          const ratio = (ev.clientX - rect.left) / Math.max(1, rect.width);
+          const deg = Math.round(Math.max(0, Math.min(1, ratio)) * 360);
+          if (slider) slider.value = deg;
+          if (degTxt) degTxt.textContent = `${deg}°`;
+          drawRealisticSpecimen(heroCvs, item, deg);
+        });
+      }
+
+      const latCvs = document.getElementById('modalLatticeCanvas');
+      ensureCanvasSize(latCvs, 110, 110);
+      runLatticeViewer(latCvs, item.crystalFamily);
+    }
+
+    function closeSpecimenModal(fromPopState = false) {
+      const modal = document.getElementById('specimenModal');
+      if (modal) modal.classList.remove('open');
+      if (latticeRafId) {
+        cancelAnimationFrame(latticeRafId);
+        latticeRafId = null;
+      }
+      if (!fromPopState && window.location.hash && window.location.hash.startsWith('#specimen-')) {
+        try {
+          history.back();
+        } catch (_e) {}
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      const modal = document.getElementById('specimenModal');
+      if (modal && modal.classList.contains('open')) {
+        closeSpecimenModal(true);
+      }
+    });
+
+    function runLatticeViewer(canvas, family) {
+      if (!canvas) return;
+      if (latticeRafId) cancelAnimationFrame(latticeRafId);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let angleY = 0.55;
+      const angleX = 0.36;
+      const verts = [];
+      const edges = [];
+
+      if (family === 'hex') {
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          verts.push([Math.cos(a) * 0.75, -0.66, Math.sin(a) * 0.75]);
+          verts.push([Math.cos(a) * 0.75, 0.66, Math.sin(a) * 0.75]);
+          edges.push([i * 2, i * 2 + 1], [i * 2, ((i + 1) % 6) * 2], [i * 2 + 1, ((i + 1) % 6) * 2 + 1]);
+        }
+      } else {
+        const sx = family === 'ortho' ? 0.92 : 0.72;
+        const skew = (family === 'mono') ? 0.26 : 0;
+        const cubePts = [
+          [-sx + skew, -0.7, -0.6], [sx + skew, -0.7, -0.6], [sx + skew, -0.7, 0.6], [-sx + skew, -0.7, 0.6],
+          [-sx - skew, 0.7, -0.6], [sx - skew, 0.7, -0.6], [sx - skew, 0.7, 0.6], [-sx - skew, 0.7, 0.6]
+        ];
+        verts.push(...cubePts);
+        edges.push([0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]);
+      }
+
+      function tick() {
+        if (!document.body.contains(canvas)) return;
+        angleY += 0.016;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const scale = canvas.width * 0.28;
+
+        const pts2d = verts.map(([x, y, z]) => {
+          const x1 = x * Math.cos(angleY) - z * Math.sin(angleY);
+          const z1 = x * Math.sin(angleY) + z * Math.cos(angleY);
+          const y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+          const z2 = y * Math.sin(angleX) + z1 * Math.cos(angleX);
+          const persp = 3.2 / (3.2 + z2);
+          return { x: cx + x1 * scale * persp, y: cy + y2 * scale * persp };
+        });
+
+        ctx.strokeStyle = family === 'hex' ? '#f472b6' : '#38bdf8';
+        ctx.lineWidth = 1.7;
+        edges.forEach(([a, b]) => {
+          ctx.beginPath();
+          ctx.moveTo(pts2d[a].x, pts2d[a].y);
+          ctx.lineTo(pts2d[b].x, pts2d[b].y);
+          ctx.stroke();
+        });
+
+        pts2d.forEach((p) => {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        latticeRafId = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    /* =====================================================================
+       5. TAB SWITCHING & MOHS HARDNESS / DENSITY LAB
+       ===================================================================== */
+    function setActiveTab(tabId) {
+      const map = {
+        catalog: ['tabPanelCatalog', 'btnTabCatalog'],
+        mohs: ['tabPanelMohs', 'btnTabMohs']
+      };
+      Object.entries(map).forEach(([key, [panelId, btnId]]) => {
+        const p = document.getElementById(panelId);
+        const b = document.getElementById(btnId);
+        if (p) p.classList.toggle('hidden', key !== tabId);
+        if (b) b.classList.toggle('active', key === tabId);
+      });
+
+      if (tabId === 'mohs') renderMohsReference(document.getElementById('mohsRangeInput')?.value || 7);
+    }
+
+    function renderMohsReference(val) {
+      const target = Number(val) || 7;
+      const disp = document.getElementById('mohsValueDisplay');
+      const rngEl = document.getElementById('mohsRangeInput');
+      if (disp) disp.textContent = target;
+      if (rngEl && Number(rngEl.value) !== target) rngEl.value = target;
+
+      const stepsBar = document.getElementById('mohsStepsBar');
+      if (stepsBar) {
+        stepsBar.innerHTML = Array.from({ length: 10 }, (_, idx) => {
+          const deg = idx + 1;
+          const isAct = Math.abs(deg - target) < 0.5;
+          return `<button type="button" class="scale-step ${isAct ? 'active' : ''}" onclick="renderMohsReference(${deg})">${deg}</button>`;
+        }).join('');
+      }
+
+      const scratchTools = [
+        { name: 'ناخن انسان', h: 2.5 },
+        { name: 'سکه مسی', h: 3.5 },
+        { name: 'چاقو / شیشه', h: 5.5 },
+        { name: 'سوهان فولادی', h: 6.5 },
+        { name: 'کوارتز شاخص', h: 7.0 }
+      ];
+
+      const toolsBox = document.getElementById('mohsScratchTools');
+      if (toolsBox) {
+        toolsBox.innerHTML = scratchTools.map((t) => {
+          const scratches = t.h >= target;
+          return `
+            <div class="glass-card" style="border-radius:14px;padding:10px;text-align:center;font-size:0.74rem;border-color:${scratches ? 'rgba(251,113,133,0.45)' : 'rgba(52,211,153,0.45)'};">
+              <div style="font-weight:800;">${t.name}</div>
+              <div style="font-size:0.68rem;color:var(--text-muted);margin:2px 0;">سختی: ${t.h}</div>
+              <div style="font-weight:800;color:${scratches ? 'var(--accent-rose)' : 'var(--accent-emerald)'};">
+                ${scratches ? 'خط می‌اندازد' : 'خط نمی‌اندازد'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const matches = SPECIMENS.filter((s) => Math.abs(s.mohs - target) <= 0.55);
+      const listBox = document.getElementById('mohsMatchedList');
+      if (listBox) {
+        listBox.innerHTML = matches.length
+          ? matches.map((m) => `
+              <button type="button" class="btn" style="padding:7px 12px;font-size:0.76rem;" onclick="openSpecimenModal('${m.id}')">
+                <span>${m.nameFa}</span>
+                <span style="color:var(--accent-amber);font-family:monospace;">(موس ${m.mohsText})</span>
+                <span style="color:var(--accent-sapphire);font-family:monospace;" dir="ltr">${m.density} g/cm³</span>
+              </button>
+            `).join('')
+          : '<span style="font-size:0.78rem;color:var(--text-muted);">درجه سختی را تغییر دهید تا نمونه‌های هم‌سختی نمایش داده شوند.</span>';
+      }
+    }
+
+    function toggleColorMode() {
+      try {
+        const isDark = document.documentElement.classList.toggle('dark');
+        const sym = document.getElementById('themeSymbol');
+        if (sym) sym.textContent = isDark ? '☀️' : '🌙';
+      } catch (_e) {}
+    }
+
+    /* =====================================================================
+       6. SAFE BOOTSTRAP WITH GUARANTEED DOM FALLBACK
+       ===================================================================== */
+    function initEncyclopediaApp() {
+      try {
+        if (!document.getElementById('specimenCardsGrid')) {
+          const fallbackGrid = document.createElement('div');
+          fallbackGrid.id = 'specimenCardsGrid';
+          fallbackGrid.className = 'cards-grid';
+          (document.getElementById('appRoot') || document.body).appendChild(fallbackGrid);
+        }
+
+        renderCategoryPills();
+        renderCatalogGrid();
+        renderMohsReference(7);
+
+        const modalEl = document.getElementById('specimenModal');
+        if (modalEl) {
+          modalEl.addEventListener('click', (ev) => {
+            if (ev.target === modalEl) closeSpecimenModal();
+          });
+        }
+      } catch (err) {
+        const badge = document.getElementById('loadedBadge');
+        if (badge) badge.textContent = 'خطای ایمن‌سازی‌شده در بارگذاری';
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEncyclopediaApp);
+    } else {
+      initEncyclopediaApp();
+    }
+  </script>
+</body>
+</html>
+```
